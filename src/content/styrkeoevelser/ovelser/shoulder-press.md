@@ -5,9 +5,16 @@ bodyParts:
   - nakke
   - bryst
 datePublished: 13/06/2026
-lastUpdated: 13/06/2026
+lastUpdated: 07/12/2026
 previewImage: /images/styrkeoevelser/ovelser/shoulder-press-styrkeoevelse.jpg
 previewImageAlt: 'Mand laver Shoulder press – styrkeøvelse til skulder, nakke og bryst'
+videoUrl: https://dbqnutjbrxydltkeftnv.supabase.co/storage/v1/object/public/exercise-videos/shoulder-press.mp4
+videoName: "Shoulder press – videodemonstration"
+videoAttributionLogo: physitrack
+videoAttribution: >-
+  Videoen tilhører Physitrack og er beskyttet af ophavsret. Den vises på
+  Fysfinder med tilladelse fra Physitrack og må ikke kopieres, downloades eller
+  distribueres videre.
 ---
 Shoulder press (dansk: skulderpres) er en klassisk styrkeøvelse, hvor du presser en vægt op over hovedet. Øvelsen træner primært dine skuldre, men aktiverer også triceps og den øverste del af brystet samt core-musklerne, der stabiliserer kroppen under løftet. Regelmæssig træning af shoulder press giver dig stærkere og mere markerede skuldre, bedre overkropsstyrke og en mere stabil holdning i hverdagen.
 

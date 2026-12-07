@@ -5,9 +5,16 @@ bodyParts:
   - ben
   - hofte
 datePublished: 13/06/2026
-lastUpdated: 13/06/2026
+lastUpdated: 07/12/2026
 previewImage: /images/styrkeoevelser/ovelser/split-squat-styrkeoevelse.jpg
 previewImageAlt: 'Kvinde laver Split squat – styrkeøvelse til knæ, ben og hofte'
+videoUrl: https://dbqnutjbrxydltkeftnv.supabase.co/storage/v1/object/public/exercise-videos/split-squat.mp4
+videoName: "Split squat – videodemonstration"
+videoAttributionLogo: physitrack
+videoAttribution: >-
+  Videoen tilhører Physitrack og er beskyttet af ophavsret. Den vises på
+  Fysfinder med tilladelse fra Physitrack og må ikke kopieres, downloades eller
+  distribueres videre.
 ---
 Split squat (på dansk også kaldet "delt benbøjning") er en effektiv enbens-øvelse, der træner dine ben og baller. Du står i et udfaldslignende stand med det ene ben foran og det andet bagved, og bøjer ned i en kontrolleret bevægelse. Øvelsen styrker dine lår, baller og forbedrer både balance, stabilitet og koordination – samtidig med at den afslører og udligner styrkeforskelle mellem dine to ben.
 

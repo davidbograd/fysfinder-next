@@ -3,10 +3,17 @@ title: Rotator cuff external rotation
 bodyParts:
   - skulder
 datePublished: 13/06/2026
-lastUpdated: 13/06/2026
+lastUpdated: 07/12/2026
 previewImage: >-
   /images/styrkeoevelser/ovelser/rotator-cuff-external-rotation-styrkeoevelse.jpg
 previewImageAlt: Kvinde laver Rotator cuff external rotation – styrkeøvelse til skulder
+videoUrl: https://dbqnutjbrxydltkeftnv.supabase.co/storage/v1/object/public/exercise-videos/rotator-cuff-external-rotation.mp4
+videoName: "Rotator cuff external rotation – videodemonstration"
+videoAttributionLogo: physitrack
+videoAttribution: >-
+  Videoen tilhører Physitrack og er beskyttet af ophavsret. Den vises på
+  Fysfinder med tilladelse fra Physitrack og må ikke kopieres, downloades eller
+  distribueres videre.
 ---
 Rotator cuff external rotation (på dansk: udadrotation af skulderen) er en klassisk styrke- og stabilitetsøvelse for skulderens dybe muskler – den såkaldte rotatormanchet. Øvelsen er kendt fra både genoptræning og forebyggende træning og styrker især de små muskler omkring skulderbladet, som holder overarmsknoglen stabilt i ledskålen. Når disse muskler fungerer godt, får du en stærkere, mere stabil og smertefri skulder i hverdagen og under træning.
 

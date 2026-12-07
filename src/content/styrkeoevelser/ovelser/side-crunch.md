@@ -4,9 +4,16 @@ bodyParts:
   - laend
   - mave
 datePublished: 13/06/2026
-lastUpdated: 13/06/2026
+lastUpdated: 07/12/2026
 previewImage: /images/styrkeoevelser/ovelser/placeholder-styrkeoevelse.jpg
 previewImageAlt: Side crunch – styrkeøvelse til lænd og mave
+videoUrl: https://dbqnutjbrxydltkeftnv.supabase.co/storage/v1/object/public/exercise-videos/side-crunch.mp4
+videoName: "Side crunch – videodemonstration"
+videoAttributionLogo: physitrack
+videoAttribution: >-
+  Videoen tilhører Physitrack og er beskyttet af ophavsret. Den vises på
+  Fysfinder med tilladelse fra Physitrack og må ikke kopieres, downloades eller
+  distribueres videre.
 ---
 Side crunch (på dansk også kaldet "sidemaveøvelse") er en effektiv mavebøjningsøvelse, der målrettet træner de skrå mavemuskler. Øvelsen styrker sidemusklerne, forbedrer kropsholdningen og bidrager til en stærkere og mere stabil core, hvilket er gavnligt i både dagligdagen og under sportsudøvelse.
 

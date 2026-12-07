@@ -3,9 +3,16 @@ title: Grip Trainer Squeeze
 bodyParts:
   - haandled
 datePublished: 13/06/2026
-lastUpdated: 13/06/2026
+lastUpdated: 07/12/2026
 previewImage: /images/styrkeoevelser/ovelser/grip-trainer-squeeze-styrkeoevelse.jpg
 previewImageAlt: Kvinde laver Grip Trainer Squeeze – styrkeøvelse til håndled
+videoUrl: https://dbqnutjbrxydltkeftnv.supabase.co/storage/v1/object/public/exercise-videos/grip-trainer-squeeze.mp4
+videoName: "Grip Trainer Squeeze – videodemonstration"
+videoAttributionLogo: physitrack
+videoAttribution: >-
+  Videoen tilhører Physitrack og er beskyttet af ophavsret. Den vises på
+  Fysfinder med tilladelse fra Physitrack og må ikke kopieres, downloades eller
+  distribueres videre.
 ---
 Grip trainer squeeze (på dansk: gribetræner-knib) er en simpel, men effektiv øvelse, hvor du klemmer en lille håndtræner sammen for at styrke gribestyrken i hånd, fingre og underarm. Øvelsen er populær blandt både motionister, styrkeløftere, klatrere og personer, der ønsker bedre håndfunktion i hverdagen.
 

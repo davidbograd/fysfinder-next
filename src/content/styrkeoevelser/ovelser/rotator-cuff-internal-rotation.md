@@ -3,10 +3,17 @@ title: Rotator cuff internal rotation
 bodyParts:
   - skulder
 datePublished: 13/06/2026
-lastUpdated: 13/06/2026
+lastUpdated: 07/12/2026
 previewImage: >-
   /images/styrkeoevelser/ovelser/rotator-cuff-internal-rotation-styrkeoevelse.jpg
 previewImageAlt: Kvinde laver Rotator cuff internal rotation – styrkeøvelse til skulder
+videoUrl: https://dbqnutjbrxydltkeftnv.supabase.co/storage/v1/object/public/exercise-videos/rotator-cuff-internal-rotation.mp4
+videoName: "Rotator cuff internal rotation – videodemonstration"
+videoAttributionLogo: physitrack
+videoAttribution: >-
+  Videoen tilhører Physitrack og er beskyttet af ophavsret. Den vises på
+  Fysfinder med tilladelse fra Physitrack og må ikke kopieres, downloades eller
+  distribueres videre.
 ---
 Rotator cuff internal rotation (på dansk ofte kaldet "indadrotation af skulderen") er en målrettet skulderøvelse, der styrker de små, men vigtige muskler i rotatormanchetten. Øvelsen træner primært subscapularis, som er ansvarlig for at rotere overarmen indad. En stærk rotatormanchet giver dig en mere stabil skulder, bedre holdning og mindre risiko for skader i hverdagen og under træning.
 

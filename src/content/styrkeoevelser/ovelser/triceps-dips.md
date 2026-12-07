@@ -3,9 +3,16 @@ title: Triceps dips
 bodyParts:
   - arm
 datePublished: 13/06/2026
-lastUpdated: 13/06/2026
+lastUpdated: 07/12/2026
 previewImage: /images/styrkeoevelser/ovelser/triceps-dips-styrkeoevelse.jpg
 previewImageAlt: Kvinde laver Triceps dips – styrkeøvelse til arme
+videoUrl: https://dbqnutjbrxydltkeftnv.supabase.co/storage/v1/object/public/exercise-videos/triceps-dips.mp4
+videoName: "Triceps dips – videodemonstration"
+videoAttributionLogo: physitrack
+videoAttribution: >-
+  Videoen tilhører Physitrack og er beskyttet af ophavsret. Den vises på
+  Fysfinder med tilladelse fra Physitrack og må ikke kopieres, downloades eller
+  distribueres videre.
 ---
 Triceps dips (på dansk også kaldet "armstrækninger bagud" eller blot "dips") er en klassisk styrkeøvelse, der primært træner bagsiden af overarmene. Øvelsen styrker dine triceps, skuldre og bryst og er god til at opbygge stabile og funktionelle arme, som du bruger i hverdagen – fra at løfte tunge tasker til at skubbe døre op.
 

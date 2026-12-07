@@ -3,9 +3,16 @@ title: Tibialis anterior raise
 bodyParts:
   - ankel
 datePublished: 13/06/2026
-lastUpdated: 13/06/2026
+lastUpdated: 07/12/2026
 previewImage: /images/styrkeoevelser/ovelser/tibialis-anterior-raise-styrkeoevelse.jpg
 previewImageAlt: Kvinde laver Tibialis anterior raise – styrkeøvelse til ankel
+videoUrl: https://dbqnutjbrxydltkeftnv.supabase.co/storage/v1/object/public/exercise-videos/tibialis-anterior-raise.mp4
+videoName: "Tibialis anterior raise – videodemonstration"
+videoAttributionLogo: physitrack
+videoAttribution: >-
+  Videoen tilhører Physitrack og er beskyttet af ophavsret. Den vises på
+  Fysfinder med tilladelse fra Physitrack og må ikke kopieres, downloades eller
+  distribueres videre.
 ---
 Tibialis anterior raise (på dansk: skinnebensløft) er en simpel, men effektiv øvelse, der træner musklen på forsiden af skinnebenet – tibialis anterior. Øvelsen styrker fodleddet, forbedrer balancen og kan forebygge skinnebensbetændelse og forstuvninger.
 

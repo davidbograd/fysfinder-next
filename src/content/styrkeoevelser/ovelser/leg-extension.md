@@ -4,9 +4,16 @@ bodyParts:
   - knae
   - ben
 datePublished: 13/06/2026
-lastUpdated: 13/06/2026
+lastUpdated: 07/12/2026
 previewImage: /images/styrkeoevelser/ovelser/leg-extension-styrkeoevelse.jpg
 previewImageAlt: Mand laver Leg extension – styrkeøvelse til knæ og ben
+videoUrl: https://dbqnutjbrxydltkeftnv.supabase.co/storage/v1/object/public/exercise-videos/leg-extension.mp4
+videoName: "Leg extension – videodemonstration"
+videoAttributionLogo: physitrack
+videoAttribution: >-
+  Videoen tilhører Physitrack og er beskyttet af ophavsret. Den vises på
+  Fysfinder med tilladelse fra Physitrack og må ikke kopieres, downloades eller
+  distribueres videre.
 ---
 Leg extension (på dansk: benstrækker) er en klassisk styrkeøvelse, hvor du isoleret træner forsiden af låret. Øvelsen udføres typisk i en maskine, hvor du strækker knæene mod en modstand. Det er en effektiv måde at opbygge stærke og veldefinerede lårmuskler, som spiller en vigtig rolle i alt fra gang og løb til at rejse sig fra en stol.
 

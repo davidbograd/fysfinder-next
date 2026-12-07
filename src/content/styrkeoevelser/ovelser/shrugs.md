@@ -4,9 +4,16 @@ bodyParts:
   - ryg
   - nakke
 datePublished: 13/06/2026
-lastUpdated: 13/06/2026
+lastUpdated: 07/12/2026
 previewImage: /images/styrkeoevelser/ovelser/shrugs-styrkeoevelse.jpg
 previewImageAlt: Mand laver Shrugs – styrkeøvelse til ryg og nakke
+videoUrl: https://dbqnutjbrxydltkeftnv.supabase.co/storage/v1/object/public/exercise-videos/shrugs.mp4
+videoName: "Shrugs – videodemonstration"
+videoAttributionLogo: physitrack
+videoAttribution: >-
+  Videoen tilhører Physitrack og er beskyttet af ophavsret. Den vises på
+  Fysfinder med tilladelse fra Physitrack og må ikke kopieres, downloades eller
+  distribueres videre.
 ---
 Shrugs er en klassisk styrkeøvelse, der primært træner kappemusklen (trapezius) – musklen, der løber fra nakken og ud til skuldrene. Øvelsen styrker den øverste del af ryggen og skuldrene, hvilket giver bedre holdning, stærkere nakke og mere robuste skuldre i hverdagen og under tunge løft. På dansk kaldes shrugs også for "skuldertræk".
 

@@ -3,9 +3,16 @@ title: Lateral raise
 bodyParts:
   - skulder
 datePublished: 13/06/2026
-lastUpdated: 13/06/2026
+lastUpdated: 07/12/2026
 previewImage: /images/styrkeoevelser/ovelser/lateral-raise-styrkeoevelse.jpg
 previewImageAlt: Mand laver Lateral raise – styrkeøvelse til skulder
+videoUrl: https://dbqnutjbrxydltkeftnv.supabase.co/storage/v1/object/public/exercise-videos/lateral-raise.mp4
+videoName: "Lateral raise – videodemonstration"
+videoAttributionLogo: physitrack
+videoAttribution: >-
+  Videoen tilhører Physitrack og er beskyttet af ophavsret. Den vises på
+  Fysfinder med tilladelse fra Physitrack og må ikke kopieres, downloades eller
+  distribueres videre.
 ---
 Lateral raise (på dansk ofte kaldet "sidehævninger") er en klassisk skulderøvelse, der primært træner den midterste del af deltamusklen (skulderkappen). Øvelsen giver bredere og mere markerede skuldre, samtidig med at den styrker skulderpartiet og forbedrer stabiliteten i overkroppen.
 

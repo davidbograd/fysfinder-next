@@ -3,9 +3,16 @@ title: Lat pulldown
 bodyParts:
   - ryg
 datePublished: 13/06/2026
-lastUpdated: 13/06/2026
+lastUpdated: 07/12/2026
 previewImage: /images/styrkeoevelser/ovelser/lat-pulldown-styrkeoevelse.jpg
 previewImageAlt: Kvinde laver Lat pulldown – styrkeøvelse til ryg
+videoUrl: https://dbqnutjbrxydltkeftnv.supabase.co/storage/v1/object/public/exercise-videos/lat-pulldown.mp4
+videoName: "Lat pulldown – videodemonstration"
+videoAttributionLogo: physitrack
+videoAttribution: >-
+  Videoen tilhører Physitrack og er beskyttet af ophavsret. Den vises på
+  Fysfinder med tilladelse fra Physitrack og må ikke kopieres, downloades eller
+  distribueres videre.
 ---
 Lat pulldown (på dansk ofte kaldet "nedtræk" eller "latissimus nedtræk") er en af de mest populære øvelser til at træne ryggen. Øvelsen udføres i en kabelmaskine, hvor du trækker en stang ned mod brystet, og den rammer især den brede rygmuskel (latissimus dorsi). Med lat pulldown opbygger du en stærk og bred ryg, forbedrer din holdning og styrker de muskler, der bruges i mange daglige løft og træk.
 

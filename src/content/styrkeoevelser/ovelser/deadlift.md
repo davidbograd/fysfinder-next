@@ -5,9 +5,16 @@ bodyParts:
   - laend
   - ben
 datePublished: 13/06/2026
-lastUpdated: 13/06/2026
+lastUpdated: 07/12/2026
 previewImage: /images/styrkeoevelser/ovelser/deadlift-styrkeoevelse.jpg
 previewImageAlt: 'Kvinde laver Deadlift – styrkeøvelse til hofte, lænd og ben'
+videoUrl: https://dbqnutjbrxydltkeftnv.supabase.co/storage/v1/object/public/exercise-videos/deadlift.mp4
+videoName: "Deadlift – videodemonstration"
+videoAttributionLogo: physitrack
+videoAttribution: >-
+  Videoen tilhører Physitrack og er beskyttet af ophavsret. Den vises på
+  Fysfinder med tilladelse fra Physitrack og må ikke kopieres, downloades eller
+  distribueres videre.
 ---
 Deadlift (på dansk også kaldet "dødløft") er en af de mest effektive helkropsøvelser, du kan lave. Øvelsen træner især bagsiden af kroppen – fra baglår og baller op gennem ryggen – og giver dig en stærkere, mere stabil krop, bedre holdning og mere kraft i hverdagen.
 

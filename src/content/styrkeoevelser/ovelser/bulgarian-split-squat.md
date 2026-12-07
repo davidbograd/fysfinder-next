@@ -5,9 +5,16 @@ bodyParts:
   - knae
   - hofte
 datePublished: 13/06/2026
-lastUpdated: 13/06/2026
+lastUpdated: 07/12/2026
 previewImage: /images/styrkeoevelser/ovelser/bulgarian-split-squat-styrkeoevelse.jpg
 previewImageAlt: 'Kvinde laver Bulgarian split squat – styrkeøvelse til ben, knæ og hofte'
+videoUrl: https://dbqnutjbrxydltkeftnv.supabase.co/storage/v1/object/public/exercise-videos/bulgarian-split-squat.mp4
+videoName: "Bulgarian split squat – videodemonstration"
+videoAttributionLogo: physitrack
+videoAttribution: >-
+  Videoen tilhører Physitrack og er beskyttet af ophavsret. Den vises på
+  Fysfinder med tilladelse fra Physitrack og må ikke kopieres, downloades eller
+  distribueres videre.
 ---
 Bulgarian split squat (på dansk også kaldet "bulgarsk udfaldsøvelse" eller "et-bens knæbøjning med bagerste fod hævet") er en effektiv benøvelse, hvor du træner ét ben ad gangen med det bagerste ben hvilende på en bænk eller forhøjning. Øvelsen styrker især lår, baller og core og forbedrer samtidig balance, stabilitet og koordination.
 

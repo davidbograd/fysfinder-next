@@ -4,9 +4,16 @@ bodyParts:
   - ben
   - knae
 datePublished: 13/06/2026
-lastUpdated: 13/06/2026
+lastUpdated: 07/12/2026
 previewImage: /images/styrkeoevelser/ovelser/squat-styrkeoevelse.jpg
 previewImageAlt: Mand laver Squat – styrkeøvelse til ben og knæ
+videoUrl: https://dbqnutjbrxydltkeftnv.supabase.co/storage/v1/object/public/exercise-videos/squat.mp4
+videoName: "Squat – videodemonstration"
+videoAttributionLogo: physitrack
+videoAttribution: >-
+  Videoen tilhører Physitrack og er beskyttet af ophavsret. Den vises på
+  Fysfinder med tilladelse fra Physitrack og må ikke kopieres, downloades eller
+  distribueres videre.
 ---
 Squat (på dansk også kaldet "knæbøjning") er en af de mest grundlæggende og effektive styrkeøvelser, du kan lave. Øvelsen træner primært dine ben og balde, men aktiverer også core og ryg som stabilisatorer. Squat styrker dine underkroppens største muskler, forbedrer din mobilitet i hofter, knæ og ankler og giver dig et stærkere fundament i hverdagen – uanset om du skal rejse dig fra en stol, løfte tunge ting eller præstere i sport.
 

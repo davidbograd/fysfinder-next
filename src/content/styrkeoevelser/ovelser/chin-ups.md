@@ -4,9 +4,16 @@ bodyParts:
   - ryg
   - arm
 datePublished: 13/06/2026
-lastUpdated: 13/06/2026
+lastUpdated: 07/12/2026
 previewImage: /images/styrkeoevelser/ovelser/chin-ups-styrkeoevelse.jpg
 previewImageAlt: Kvinde laver Chin-ups – styrkeøvelse til ryg og arme
+videoUrl: https://dbqnutjbrxydltkeftnv.supabase.co/storage/v1/object/public/exercise-videos/chin-ups.mp4
+videoName: "Chin-ups – videodemonstration"
+videoAttributionLogo: physitrack
+videoAttribution: >-
+  Videoen tilhører Physitrack og er beskyttet af ophavsret. Den vises på
+  Fysfinder med tilladelse fra Physitrack og må ikke kopieres, downloades eller
+  distribueres videre.
 ---
 Chin-ups er en klassisk overkropsøvelse, hvor du trækker dig op i en stang med underhåndsgreb (håndfladerne vendt mod dig selv). Øvelsen træner især ryg og biceps og er kendt for at opbygge både styrke, muskelmasse og funktionel kropskontrol. Chin-ups kaldes på dansk også for "hagetræk" eller "pull-ups med underhåndsgreb".
 

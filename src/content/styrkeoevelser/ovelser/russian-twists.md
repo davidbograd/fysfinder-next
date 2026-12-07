@@ -4,9 +4,16 @@ bodyParts:
   - laend
   - mave
 datePublished: 13/06/2026
-lastUpdated: 13/06/2026
+lastUpdated: 07/12/2026
 previewImage: /images/styrkeoevelser/ovelser/russian-twists-styrkeoevelse.jpg
 previewImageAlt: Mand laver Russian twists – styrkeøvelse til lænd og mave
+videoUrl: https://dbqnutjbrxydltkeftnv.supabase.co/storage/v1/object/public/exercise-videos/russian-twists.mp4
+videoName: "Russian twists – videodemonstration"
+videoAttributionLogo: physitrack
+videoAttribution: >-
+  Videoen tilhører Physitrack og er beskyttet af ophavsret. Den vises på
+  Fysfinder med tilladelse fra Physitrack og må ikke kopieres, downloades eller
+  distribueres videre.
 ---
 Russian twists er en klassisk maveøvelse, der primært træner dine skrå mavemuskler og styrker hele din core. Øvelsen er kendt for at forbedre rotationsstyrken i overkroppen, hvilket er nyttigt i mange sportsgrene og daglige bevægelser. På dansk omtales øvelsen nogle gange som "russiske drejninger", men de fleste bruger det engelske navn.
 

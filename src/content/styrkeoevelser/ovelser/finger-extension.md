@@ -3,9 +3,16 @@ title: Finger extension
 bodyParts:
   - haandled
 datePublished: 13/06/2026
-lastUpdated: 13/06/2026
+lastUpdated: 07/12/2026
 previewImage: /images/styrkeoevelser/ovelser/placeholder-styrkeoevelse.jpg
 previewImageAlt: Finger extension – styrkeøvelse til håndled
+videoUrl: https://dbqnutjbrxydltkeftnv.supabase.co/storage/v1/object/public/exercise-videos/finger-extension.mp4
+videoName: "Finger extension – videodemonstration"
+videoAttributionLogo: physitrack
+videoAttribution: >-
+  Videoen tilhører Physitrack og er beskyttet af ophavsret. Den vises på
+  Fysfinder med tilladelse fra Physitrack og må ikke kopieres, downloades eller
+  distribueres videre.
 ---
 Finger extension (dansk: fingerstrækning) er en simpel, men effektiv øvelse, der træner de små muskler i hånden og underarmen, som er ansvarlige for at strække fingrene ud. Øvelsen styrker især de muskler, der modvirker den greb-bevægelse, vi laver hele dagen – fx når vi skriver på tastatur, holder mobilen eller bærer poser. Ved at træne fingerstrækkerne får du bedre balance i hånden, færre spændinger i underarmen og en mere robust håndfunktion i hverdagen.
 

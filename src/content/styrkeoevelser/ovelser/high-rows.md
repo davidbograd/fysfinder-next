@@ -4,9 +4,16 @@ bodyParts:
   - ryg
   - nakke
 datePublished: 13/06/2026
-lastUpdated: 13/06/2026
+lastUpdated: 07/12/2026
 previewImage: /images/styrkeoevelser/ovelser/high-rows-styrkeoevelse.jpg
 previewImageAlt: Mand laver High rows – styrkeøvelse til ryg og nakke
+videoUrl: https://dbqnutjbrxydltkeftnv.supabase.co/storage/v1/object/public/exercise-videos/high-rows.mp4
+videoName: "High rows – videodemonstration"
+videoAttributionLogo: physitrack
+videoAttribution: >-
+  Videoen tilhører Physitrack og er beskyttet af ophavsret. Den vises på
+  Fysfinder med tilladelse fra Physitrack og må ikke kopieres, downloades eller
+  distribueres videre.
 ---
 High rows (på dansk ofte kaldet "høj roning") er en effektiv rygøvelse, der primært træner den øvre del af ryggen samt skuldrene. Øvelsen er populær i både styrketræning og rehabilitering, fordi den styrker holdningsmusklerne og modvirker den fremoverbøjede position, mange får af stillesiddende arbejde.
 

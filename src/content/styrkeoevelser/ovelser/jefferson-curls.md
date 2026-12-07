@@ -3,9 +3,16 @@ title: Jefferson curls
 bodyParts:
   - laend
 datePublished: 13/06/2026
-lastUpdated: 13/06/2026
+lastUpdated: 07/12/2026
 previewImage: /images/styrkeoevelser/ovelser/jefferson-curls-styrkeoevelse.jpg
 previewImageAlt: Mand laver Jefferson curls – styrkeøvelse til lænd
+videoUrl: https://dbqnutjbrxydltkeftnv.supabase.co/storage/v1/object/public/exercise-videos/jefferson-curls.mp4
+videoName: "Jefferson curls – videodemonstration"
+videoAttributionLogo: physitrack
+videoAttribution: >-
+  Videoen tilhører Physitrack og er beskyttet af ophavsret. Den vises på
+  Fysfinder med tilladelse fra Physitrack og må ikke kopieres, downloades eller
+  distribueres videre.
 ---
 Jefferson curls (på dansk nogle gange kaldet "rullende foroverbøjninger") er en kontrolleret styrkeøvelse, hvor du med en let vægt i hænderne ruller ryggen segment for segment ned mod gulvet og op igen. Øvelsen træner primært baglåret, ballerne og hele rygsøjlens muskulatur og bruges til at opbygge styrke og mobilitet i en bøjet rygposition.
 

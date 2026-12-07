@@ -3,9 +3,16 @@ title: Incline dumbbell press
 bodyParts:
   - bryst
 datePublished: 13/06/2026
-lastUpdated: 13/06/2026
+lastUpdated: 07/12/2026
 previewImage: /images/styrkeoevelser/ovelser/incline-dumbbell-press-styrkeoevelse.jpg
 previewImageAlt: Mand laver Incline dumbbell press – styrkeøvelse til bryst
+videoUrl: https://dbqnutjbrxydltkeftnv.supabase.co/storage/v1/object/public/exercise-videos/incline-dumbbell-press.mp4
+videoName: "Incline dumbbell press – videodemonstration"
+videoAttributionLogo: physitrack
+videoAttribution: >-
+  Videoen tilhører Physitrack og er beskyttet af ophavsret. Den vises på
+  Fysfinder med tilladelse fra Physitrack og må ikke kopieres, downloades eller
+  distribueres videre.
 ---
 Incline dumbbell press (på dansk: skråbænkpres med håndvægte) er en klassisk overkropsøvelse, der primært træner den øvre del af brystmusklen. Øvelsen styrker også skuldre og triceps og giver en mere balanceret og veludviklet brystkasse.
 

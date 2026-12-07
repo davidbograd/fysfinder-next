@@ -3,9 +3,16 @@ title: Side jumps
 bodyParts:
   - ankel
 datePublished: 13/06/2026
-lastUpdated: 13/06/2026
+lastUpdated: 07/12/2026
 previewImage: /images/styrkeoevelser/ovelser/side-jumps-styrkeoevelse.jpg
 previewImageAlt: Kvinde laver Side jumps – styrkeøvelse til ankel
+videoUrl: https://dbqnutjbrxydltkeftnv.supabase.co/storage/v1/object/public/exercise-videos/side-jumps.mp4
+videoName: "Side jumps – videodemonstration"
+videoAttributionLogo: physitrack
+videoAttribution: >-
+  Videoen tilhører Physitrack og er beskyttet af ophavsret. Den vises på
+  Fysfinder med tilladelse fra Physitrack og må ikke kopieres, downloades eller
+  distribueres videre.
 ---
 Side jumps (på dansk ofte kaldet "sidehop") er en enkel, men effektiv konditions- og styrkeøvelse, hvor du hopper fra side til side. Øvelsen træner primært benene, balderne og kernen, samtidig med at den giver pulsen et ordentligt løft. Side jumps forbedrer både eksplosivitet, koordination og stabilitet i hofter og knæ, hvilket gør den til en populær øvelse i alt fra opvarmning til intervaltræning.
 

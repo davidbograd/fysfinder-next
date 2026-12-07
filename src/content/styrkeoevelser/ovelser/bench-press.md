@@ -3,9 +3,16 @@ title: Bench Press
 bodyParts:
   - bryst
 datePublished: 13/06/2026
-lastUpdated: 13/06/2026
+lastUpdated: 07/12/2026
 previewImage: /images/styrkeoevelser/ovelser/bench-press-styrkeoevelse.jpg
 previewImageAlt: Mand laver Bench Press – styrkeøvelse til bryst
+videoUrl: https://dbqnutjbrxydltkeftnv.supabase.co/storage/v1/object/public/exercise-videos/bench-press.mp4
+videoName: "Bench Press – videodemonstration"
+videoAttributionLogo: physitrack
+videoAttribution: >-
+  Videoen tilhører Physitrack og er beskyttet af ophavsret. Den vises på
+  Fysfinder med tilladelse fra Physitrack og må ikke kopieres, downloades eller
+  distribueres videre.
 ---
 Bench press (på dansk også kaldet "bænkpres") er en af de mest populære styrkeøvelser, og den træner primært overkroppen. Øvelsen aktiverer brystmusklerne, skuldrene og triceps og er kendt for at opbygge både styrke og muskelmasse i overkroppen.
 
