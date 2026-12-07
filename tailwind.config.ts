@@ -1,4 +1,4 @@
-// Updated: 2026-03-17 - Added brand font mapping for Manrope and phase 1 brand utility colors
+// Updated: 2026-12-07 - Dropped accordion height keyframes; the accordion eases grid rows instead.
 import type { Config } from "tailwindcss";
 
 const config: Config = {
@@ -70,28 +70,6 @@ const config: Config = {
         "brand-green": "#104534",
         "brand-cream": "#f8f7f2",
         "brand-beige": "#f2f1ec",
-      },
-      keyframes: {
-        "accordion-down": {
-          from: {
-            height: "0",
-          },
-          to: {
-            height: "var(--radix-accordion-content-height)",
-          },
-        },
-        "accordion-up": {
-          from: {
-            height: "var(--radix-accordion-content-height)",
-          },
-          to: {
-            height: "0",
-          },
-        },
-      },
-      animation: {
-        "accordion-down": "accordion-down 0.2s ease-out",
-        "accordion-up": "accordion-up 0.2s ease-out",
       },
     },
   },

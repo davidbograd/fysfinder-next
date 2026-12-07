@@ -1,5 +1,5 @@
 // Location page - shared location rendering with city/specialty data fetching.
-// Updated: 2026-10-09 - Clinic signup CTA sits beside nearby clinics + SEO text (and on Danmark pages).
+// Updated: 2026-12-07 - Balance find headings and keep the result count from leaving an orphan.
 
 import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
 import { deslugify, slugify } from "@/app/utils/slugify";
@@ -219,12 +219,12 @@ export default async function LocationPage({
             ]}
           />
 
-          <h1 className="text-2xl md:text-3xl font-bold mb-2">{h1}</h1>
+          <h1 className="mb-2 text-balance text-2xl font-bold md:text-3xl">{h1}</h1>
           {h2 && (
-            <h2 className="text-base md:text-lg text-gray-600 mb-4">{h2}</h2>
+            <h2 className="mb-4 text-balance text-base text-gray-600 md:text-lg">{h2}</h2>
           )}
 
-          <p className="text-gray-600 mb-8">
+          <p className="mb-8 text-pretty text-gray-600">
             {data.clinics.length >= 1000 ? "1000+" : data.clinics.length}{" "}
             {filters.online ? "online fysioterapi" : "fysioterapi"} klinikker i
             Danmark.
@@ -351,16 +351,16 @@ export default async function LocationPage({
       <div className="max-w-[800px] mx-auto">
         <Breadcrumbs items={breadcrumbItems} />
 
-        <h1 className="text-2xl md:text-3xl font-bold mb-2">{h1}</h1>
+        <h1 className="mb-2 text-balance text-2xl font-bold md:text-3xl">{h1}</h1>
         {h2 && (
-          <h2 className="text-base md:text-lg text-gray-600 mb-4">{h2}</h2>
+          <h2 className="mb-4 text-balance text-base text-gray-600 md:text-lg">{h2}</h2>
         )}
 
         {!isOnline && data.city.betegnelse && (
           <p className="text-gray-600 mb-4">{data.city.betegnelse}</p>
         )}
 
-        <p className="text-gray-600 mb-8">
+        <p className="mb-8 text-pretty text-gray-600">
           {clinicCountText}
           <span className="hidden md:inline">
             {" "}

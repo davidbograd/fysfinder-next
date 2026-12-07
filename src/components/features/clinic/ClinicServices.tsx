@@ -1,3 +1,4 @@
+// Updated: 2026-12-07 - Service chips no longer scale on hover.
 import { Badge } from "@/components/ui/badge";
 import { Clinic } from "@/app/types";
 import Link from "next/link";
@@ -17,10 +18,7 @@ export function ClinicServices({ clinic }: ClinicServicesProps) {
       {isOnline || extraServices.length > 0 ? (
         <div className="flex flex-wrap gap-2">
           {isOnline && (
-            <Link
-              href={buildSearchUrl("danmark", undefined, { online: true })}
-              className="transition-transform hover:scale-105"
-            >
+            <Link href={buildSearchUrl("danmark", undefined, { online: true })}>
               <Badge
                 variant="secondary"
                 className="text-sm hover:bg-secondary/80 transition-colors cursor-pointer hover:shadow-sm"

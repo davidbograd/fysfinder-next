@@ -1,3 +1,4 @@
+// Updated: 2026-12-07 - Hairline outline on guide images so they separate from the page.
 import { Metadata } from "next";
 import { BodyFatCalculator } from "./components/BodyFatCalculator";
 import { Calculator, Shield, Clock } from "lucide-react";
@@ -45,7 +46,7 @@ const MdxImage = (props: any) => {
       <Image
         {...props}
         fill
-        className="object-cover rounded-xl"
+        className="object-cover rounded-xl outline outline-1 -outline-offset-1 outline-black/10"
         alt={props.alt || "Billede fra fedtprocent beregner guide"}
       />
     </div>
@@ -119,7 +120,7 @@ export default async function BodyFatCalculatorPage() {
                   src="/images/vaerktoejer/fedtprocent-beregner.jpg"
                   alt="Fedtprocent beregner illustration med målebånd og sundhedsudstyr"
                   fill
-                  className="object-cover rounded-xl"
+                  className="object-cover rounded-xl outline outline-1 -outline-offset-1 outline-black/10"
                   priority
                 />
               </div>

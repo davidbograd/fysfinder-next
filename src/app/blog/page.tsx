@@ -1,3 +1,4 @@
+// Updated: 2026-12-07 - Balance the blog heading and keep the intro from leaving a short last line.
 import { BlogList } from "@/components/features/blog-og-ordbog/BlogList";
 import { getBlogPosts } from "@/lib/blog";
 import { getAuthorForStructuredData } from "@/lib/authors";
@@ -74,10 +75,10 @@ export default async function BlogPage() {
       <BlogStructuredData posts={posts} />
       <div className="max-w-7xl mx-auto">
         <div className="mb-12">
-          <h1 className="md:text-4xl text-3xl font-bold mb-4">
+          <h1 className="mb-4 text-balance text-3xl font-bold md:text-4xl">
             Fysfinder Blog
           </h1>
-          <p className="text-xl text-gray-600 max-w-2xl">
+          <p className="max-w-2xl text-pretty text-xl text-gray-600">
             Her finder du spændende artikler om fysioterapi, sundhed og velvære.
           </p>
         </div>

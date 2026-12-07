@@ -1,3 +1,4 @@
+// Updated: 2026-12-07 - Hairline outline on guide images so they separate from the page.
 import { Metadata } from "next";
 import Image from "next/image";
 import { PaceCalculator } from "./components/PaceCalculator";
@@ -44,7 +45,7 @@ const MdxImage = (props: any) => {
       <Image
         {...props}
         fill
-        className="object-cover rounded-xl"
+        className="object-cover rounded-xl outline outline-1 -outline-offset-1 outline-black/10"
         alt={props.alt || "Billede fra pace beregner guide"}
       />
     </div>
@@ -119,7 +120,7 @@ export default async function PaceBeregnerPage() {
                   src="/images/vaerktoejer/pace-beregner.png"
                   alt="Pace beregner illustration med løber og stopur"
                   fill
-                  className="object-cover rounded-xl"
+                  className="object-cover rounded-xl outline outline-1 -outline-offset-1 outline-black/10"
                   priority
                 />
               </div>

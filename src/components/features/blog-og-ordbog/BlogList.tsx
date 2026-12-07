@@ -1,3 +1,4 @@
+// Updated: 2026-12-07 - Blog cards ease their shadow, outline the photo, and balance the title.
 import Link from "next/link";
 import Image from "next/image";
 import { Calendar } from "lucide-react";
@@ -32,7 +33,7 @@ export function BlogList({ posts }: BlogListProps) {
       {posts.map((post) => (
         <article
           key={post.slug}
-          className="flex flex-col bg-white rounded-lg overflow-hidden shadow-sm hover:shadow-md transition-shadow"
+          className="flex flex-col overflow-hidden rounded-lg bg-white shadow-sm transition-shadow duration-150 ease-[var(--ease-out)] motion-reduce:transition-none [@media(hover:hover)_and_(pointer:fine)]:hover:shadow-md"
         >
           <Link
             href={`/blog/${post.slug}`}
@@ -42,7 +43,7 @@ export function BlogList({ posts }: BlogListProps) {
               src={post.previewImage}
               alt={post.previewImageAlt}
               fill
-              className="object-cover transition-transform group-hover:scale-105"
+              className="object-cover outline outline-1 -outline-offset-1 outline-black/10"
               sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
             />
           </Link>
@@ -53,7 +54,7 @@ export function BlogList({ posts }: BlogListProps) {
                 {formatDanishDate(post.datePublished)}
               </time>
             </div>
-            <h2 className="text-xl font-semibold mb-3 line-clamp-2">
+            <h2 className="mb-3 line-clamp-2 text-balance text-xl font-semibold">
               <Link
                 href={`/blog/${post.slug}`}
                 className="text-gray-900 hover:text-logo-blue transition-colors"
@@ -62,7 +63,7 @@ export function BlogList({ posts }: BlogListProps) {
               </Link>
             </h2>
             {post.description && (
-              <p className="text-gray-600 mb-4 line-clamp-2 text-sm">
+              <p className="mb-4 line-clamp-2 text-pretty text-sm text-gray-600">
                 {post.description}
               </p>
             )}

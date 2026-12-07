@@ -1,5 +1,5 @@
 // ClinicListingCard - Displays a single clinic in search/listing results.
-// Updated: reuses shared premium-active entitlement helper for card prominence.
+// Updated: 2026-12-07 - Map highlight eases as a shadow, premium cards are not permanently scaled, names wrap on spaces.
 
 "use client";
 
@@ -165,11 +165,12 @@ const ClinicListingCard: React.FC<Props> = ({
       onMouseEnter={handleCardMouseEnter}
       onMouseLeave={handleCardMouseLeave}
       className={cn(
-        "p-6 rounded-lg bg-white w-full transition-shadow",
+        "w-full rounded-lg bg-white p-6 transition-[box-shadow] duration-150 ease-[var(--ease-out)] motion-reduce:transition-none",
         isPremium
-          ? "border-2 border-logo-blue/30 shadow-md scale-[1.02] bg-gradient-to-r from-logo-blue/5 to-white"
+          ? "bg-gradient-to-r from-logo-blue/5 to-white shadow-[0_0_0_1px_rgba(0,0,0,0.06),0_1px_2px_-1px_rgba(0,0,0,0.06),0_2px_4px_0_rgba(0,0,0,0.04)]"
           : "border border-gray-200",
-        isMapHighlighted && "ring-2 ring-logo-blue/60 shadow-md"
+        isMapHighlighted &&
+          "shadow-[0_0_0_1px_rgba(16,69,52,0.45),0_1px_2px_-1px_rgba(16,69,52,0.12),0_8px_20px_-6px_rgba(16,69,52,0.28)]"
       )}
     >
       <div className="flex flex-col sm:flex-row sm:justify-between">
@@ -208,7 +209,7 @@ const ClinicListingCard: React.FC<Props> = ({
             {isPremium && (
               <p className="text-gray-600 text-sm mb-1">Sponsoreret</p>
             )}
-            <h3 className="mb-2 text-xl font-semibold leading-snug text-gray-900 [overflow-wrap:anywhere]">
+            <h3 className="mb-2 break-words text-pretty text-xl font-semibold leading-snug text-gray-900">
               <Link
                 href={`/klinik/${klinikNavnSlug}`}
                 className="text-inherit hover:opacity-90 transition-opacity duration-200"
@@ -259,7 +260,7 @@ const ClinicListingCard: React.FC<Props> = ({
             >
               <StarIcon className="size-5 mr-2 flex-shrink-0 text-amber-500" />
               <div className="flex items-center">
-                <span className="text-gray-700 mr-2 font-semibold">
+                <span className="mr-2 font-semibold tabular-nums text-gray-700">
                   {avgRating && avgRating > 0 ? avgRating.toFixed(1) : "-"}
                 </span>
                 <span className="text-gray-500">
@@ -279,7 +280,7 @@ const ClinicListingCard: React.FC<Props> = ({
                 {distance !== undefined && (
                   <>
                     <span className="mx-2">•</span>
-                    {distance.toFixed(1)} km væk
+                    <span className="tabular-nums">{distance.toFixed(1)} km væk</span>
                   </>
                 )}
               </div>

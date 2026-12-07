@@ -1,5 +1,5 @@
 // Homepage component with graceful error handling
-// Updated: 2026-09-06 - Keep hero and Spar tid images unoptimized; slim JSON-LD.
+// Updated: 2026-12-07 - Balance the hero heading, quiet specialty-card hovers, and inset the portrait pills.
 
 import React from "react";
 import { Metadata } from "next";
@@ -47,10 +47,10 @@ function HeroSection({
           <div className="grid gap-6 xl:gap-14 xl:grid-cols-[1fr_450px] items-center">
           <div className="space-y-5 min-w-0">
           <div className="space-y-3">
-            <h1 className="text-[40px] leading-tight md:text-[56px] md:leading-[1.08] font-normal tracking-tight text-[#1f2b28]">
+            <h1 className="text-balance text-[40px] leading-tight md:text-[56px] md:leading-[1.08] font-normal tracking-tight text-[#1f2b28]">
               Find den bedste fysioterapeut
             </h1>
-            <p className="text-[20px] leading-relaxed text-[#3f4b48] max-w-2xl xl:max-w-none">
+            <p className="text-pretty text-[20px] leading-relaxed text-[#3f4b48] max-w-2xl xl:max-w-none">
               Søg blandt tusindvis af danske fysioterapeuter. Find den rette behandling tæt på dig.
             </p>
           </div>
@@ -82,11 +82,11 @@ function HeroSection({
               <div className="absolute inset-0 bg-[radial-gradient(circle_at_56%_26%,rgba(255,255,255,0.18),transparent_50%)]" />
               <div className="absolute inset-0 bg-gradient-to-t from-black/30 via-black/5 to-transparent" />
                 <div className="absolute bottom-2 left-2 flex flex-col items-start gap-1.5">
-                <span className="rounded-[16px] inline-flex items-center gap-1 bg-[rgba(0,0,0,0.36)] border border-[rgba(255,255,255,0.22)] shadow-[0_4px_30px_rgba(0,0,0,0.1)] backdrop-blur-[7.6px] text-white text-xs px-2 py-1 leading-none">
+                <span className="rounded-lg tabular-nums inline-flex items-center gap-1 bg-[rgba(0,0,0,0.36)] border border-[rgba(255,255,255,0.22)] shadow-[0_4px_30px_rgba(0,0,0,0.1)] backdrop-blur-[7.6px] text-white text-xs px-2 py-1 leading-none">
                   <StarIcon className="size-3.5 text-amber-500" />
                   4.5
                 </span>
-                <span className="rounded-[16px] bg-[rgba(0,0,0,0.36)] border border-[rgba(255,255,255,0.22)] shadow-[0_4px_30px_rgba(0,0,0,0.1)] backdrop-blur-[7.6px] text-white text-xs px-2 py-1 leading-none">
+                <span className="rounded-lg tabular-nums bg-[rgba(0,0,0,0.36)] border border-[rgba(255,255,255,0.22)] shadow-[0_4px_30px_rgba(0,0,0,0.1)] backdrop-blur-[7.6px] text-white text-xs px-2 py-1 leading-none">
                   Ryg ekspert
                 </span>
               </div>
@@ -105,11 +105,11 @@ function HeroSection({
               <div className="absolute inset-0 bg-[radial-gradient(circle_at_46%_22%,rgba(255,255,255,0.2),transparent_46%)]" />
               <div className="absolute inset-0 bg-gradient-to-t from-black/30 via-black/5 to-transparent" />
                 <div className="absolute bottom-2 left-2 flex flex-col items-start gap-1.5">
-                <span className="rounded-[16px] inline-flex items-center gap-1 bg-[rgba(0,0,0,0.36)] border border-[rgba(255,255,255,0.22)] shadow-[0_4px_30px_rgba(0,0,0,0.1)] backdrop-blur-[7.6px] text-white text-xs px-2 py-1 leading-none">
+                <span className="rounded-lg tabular-nums inline-flex items-center gap-1 bg-[rgba(0,0,0,0.36)] border border-[rgba(255,255,255,0.22)] shadow-[0_4px_30px_rgba(0,0,0,0.1)] backdrop-blur-[7.6px] text-white text-xs px-2 py-1 leading-none">
                   <StarIcon className="size-3.5 text-amber-500" />
                   5.0
                 </span>
-                <span className="rounded-[16px] bg-[rgba(0,0,0,0.36)] border border-[rgba(255,255,255,0.22)] shadow-[0_4px_30px_rgba(0,0,0,0.1)] backdrop-blur-[7.6px] text-white text-xs px-2 py-1 leading-none">
+                <span className="rounded-lg tabular-nums bg-[rgba(0,0,0,0.36)] border border-[rgba(255,255,255,0.22)] shadow-[0_4px_30px_rgba(0,0,0,0.1)] backdrop-blur-[7.6px] text-white text-xs px-2 py-1 leading-none">
                   Knæ ekspert
                 </span>
               </div>
@@ -128,11 +128,11 @@ function HeroSection({
               <div className="absolute inset-0 bg-[radial-gradient(circle_at_40%_24%,rgba(255,255,255,0.16),transparent_46%)]" />
               <div className="absolute inset-0 bg-gradient-to-t from-black/30 via-black/5 to-transparent" />
                 <div className="absolute bottom-2 right-2 flex flex-col items-end gap-1.5">
-                <span className="rounded-[16px] inline-flex items-center gap-1 bg-[rgba(0,0,0,0.36)] border border-[rgba(255,255,255,0.22)] shadow-[0_4px_30px_rgba(0,0,0,0.1)] backdrop-blur-[7.6px] text-white text-xs px-2 py-1 leading-none">
+                <span className="rounded-lg tabular-nums inline-flex items-center gap-1 bg-[rgba(0,0,0,0.36)] border border-[rgba(255,255,255,0.22)] shadow-[0_4px_30px_rgba(0,0,0,0.1)] backdrop-blur-[7.6px] text-white text-xs px-2 py-1 leading-none">
                   <StarIcon className="size-3.5 text-amber-500" />
                   4.8
                 </span>
-                <span className="rounded-[16px] bg-[rgba(0,0,0,0.36)] border border-[rgba(255,255,255,0.22)] shadow-[0_4px_30px_rgba(0,0,0,0.1)] backdrop-blur-[7.6px] text-white text-xs px-2 py-1 leading-none">
+                <span className="rounded-lg tabular-nums bg-[rgba(0,0,0,0.36)] border border-[rgba(255,255,255,0.22)] shadow-[0_4px_30px_rgba(0,0,0,0.1)] backdrop-blur-[7.6px] text-white text-xs px-2 py-1 leading-none">
                   Løbe ekspert
                 </span>
               </div>
@@ -154,7 +154,7 @@ function ValuePropsSection() {
   return (
     <section className="space-y-5">
       <div>
-        <h2 className="text-[2rem] font-semibold text-[#1f2b28] leading-tight">
+        <h2 className="text-balance text-[2rem] font-semibold leading-tight text-[#1f2b28]">
           Find den rette fysioterapeut, lettere
         </h2>
         <p className="text-[#5a6663] mt-2">
@@ -163,7 +163,7 @@ function ValuePropsSection() {
       </div>
       <div className="grid md:grid-cols-2 gap-4">
         <article className="relative rounded-xl bg-brand-beige p-6 min-h-[380px] overflow-hidden">
-          <h3 className="text-2xl font-medium text-[#1f2b28]">
+          <h3 className="text-balance text-2xl font-medium text-[#1f2b28]">
             Spar tid på at finde den rette behandler
           </h3>
           <p className="text-[#5a6663] mt-3 max-w-[88%]">
@@ -186,7 +186,7 @@ function ValuePropsSection() {
           />
         </article>
         <article className="rounded-xl bg-brand-beige p-6 min-h-[230px]">
-          <h3 className="text-2xl font-medium text-[#1f2b28]">
+          <h3 className="text-balance text-2xl font-medium text-[#1f2b28]">
             Nem adgang til tilskudsberettiget behandling
           </h3>
           <p className="text-[#5a6663] mt-3">
@@ -247,7 +247,7 @@ const specialtyTeasers = [
 function SpecialtyTeasers() {
   return (
     <section>
-      <h2 className="text-2xl font-semibold text-[#1f2b28] mb-4">
+      <h2 className="mb-4 text-balance text-2xl font-semibold text-[#1f2b28]">
         Find fysioterapeut efter speciale
       </h2>
       <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-3">
@@ -255,7 +255,7 @@ function SpecialtyTeasers() {
           <Link
             key={specialty.href}
             href={specialty.href}
-            className="group rounded-lg border border-[#dfe3de] overflow-hidden bg-white transition-all duration-200 ease-in-out hover:shadow-md hover:-translate-y-1"
+            className="group overflow-hidden rounded-lg border border-[#dfe3de] bg-white shadow-sm transition-shadow duration-150 ease-[var(--ease-out)] motion-reduce:transition-none [@media(hover:hover)_and_(pointer:fine)]:hover:shadow-md"
           >
             <div className="relative aspect-[3/2] bg-[linear-gradient(130deg,#9ab3ac,#d7dfdb)]">
               {specialty.imageSrc && (
@@ -294,7 +294,7 @@ function ClinicCtaSection() {
         <div className="min-h-[240px] bg-[linear-gradient(135deg,#082e53,#214f7b,#aac8d6)]" />
         <div className="p-6 md:p-8">
           <p className="text-[#cb3a33] font-semibold">WIP</p>
-          <h3 className="text-2xl font-semibold text-[#1f2b28] mt-2">
+          <h3 className="mt-2 text-balance text-2xl font-semibold text-[#1f2b28]">
             Få flere patienter og fyld din kalender
           </h3>
           <ul className="text-[#5a6663] mt-4 space-y-2 text-sm">
@@ -371,7 +371,7 @@ function ErrorFallback() {
   return (
     <section className="rounded-2xl bg-brand-beige border border-[#e3e1d8] p-8">
       <div className="max-w-2xl">
-        <h1 className="text-4xl font-semibold text-[#1f2b28]">
+        <h1 className="text-balance text-4xl font-semibold text-[#1f2b28]">
           Find den bedste fysioterapeut
         </h1>
         <div className="bg-white rounded-xl p-6 border border-[#e3e1d8] mt-6">
@@ -415,7 +415,7 @@ export default async function HomePage() {
           <PartnerStrip />
           <SpecialtyTeasers />
           <div>
-            <h2 className="text-2xl font-semibold text-[#1f2b28] mb-4">
+            <h2 className="mb-4 text-balance text-2xl font-semibold text-[#1f2b28]">
               Find fysioterapeut efter område
             </h2>
             <RegionList regions={regions} />

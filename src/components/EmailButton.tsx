@@ -1,7 +1,9 @@
+// Updated: 2026-12-07 - Crossfade Kopier and Kopieret instead of swapping the label in place.
 "use client";
 
 import React, { useState } from "react";
 import { Button } from "@/components/ui/button";
+import { CrossfadeLabel } from "@/components/ui/crossfade-label";
 import { Mail } from "lucide-react";
 
 export interface EmailButtonProps {
@@ -37,8 +39,9 @@ export function EmailButton({ email, onClick }: EmailButtonProps) {
         <Mail className="shrink-0 mr-2 h-4 w-4 text-gray-400" />
         <span className="truncate">{email}</span>
       </div>
-      <span className="shrink-0 text-sm text-gray-400 transition-all duration-300">
-        {isCopied ? "Kopieret" : "Kopier"}
+      <span className="grid shrink-0 text-sm text-gray-400">
+        <CrossfadeLabel active={!isCopied}>Kopier</CrossfadeLabel>
+        <CrossfadeLabel active={isCopied}>Kopieret</CrossfadeLabel>
       </span>
     </Button>
   );

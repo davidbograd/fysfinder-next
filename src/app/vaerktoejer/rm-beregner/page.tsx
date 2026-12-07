@@ -1,3 +1,4 @@
+// Updated: 2026-12-07 - Hairline outline on guide images so they separate from the page.
 import { Metadata } from "next";
 import Image from "next/image";
 import { RmBeregner } from "./components/RmBeregner";
@@ -44,7 +45,7 @@ const MdxImage = (props: any) => {
       <Image
         {...props}
         fill
-        className="object-cover rounded-xl"
+        className="object-cover rounded-xl outline outline-1 -outline-offset-1 outline-black/10"
         alt={props.alt || "Billede fra RM beregner guide"}
       />
     </div>
@@ -115,7 +116,7 @@ export default async function RmBeregnerPage() {
                   src="/images/vaerktoejer/1rm-beregner.jpg"
                   alt="RM beregner illustration med vægtstang og løfter"
                   fill
-                  className="object-cover rounded-xl"
+                  className="object-cover rounded-xl outline outline-1 -outline-offset-1 outline-black/10"
                   priority
                 />
               </div>

@@ -1,3 +1,4 @@
+// Updated: 2026-12-07 - Hairline outline on guide images so they separate from the page.
 import { Metadata } from "next";
 import { TranslatorForm } from "./components/TranslatorForm";
 import { ErrorBoundary } from "./components/ErrorBoundary";
@@ -44,7 +45,7 @@ const MdxImage = (props: any) => {
       <Image
         {...props}
         fill
-        className="object-cover rounded-xl"
+        className="object-cover rounded-xl outline outline-1 -outline-offset-1 outline-black/10"
         alt={props.alt || "Billede fra MR-scanning guide"} // Provide a default alt text
       />
     </div>
@@ -142,7 +143,7 @@ export default async function MRScanPage() {
               src="/images/mr-scanning/mr-scanning.png"
               alt="Moderne MR-scanner (Magnetic Resonance Imaging) i et lyst, professionelt hospitalsmiljø"
               fill
-              className="object-cover rounded-xl"
+              className="object-cover rounded-xl outline outline-1 -outline-offset-1 outline-black/10"
               priority
             />
           </div>

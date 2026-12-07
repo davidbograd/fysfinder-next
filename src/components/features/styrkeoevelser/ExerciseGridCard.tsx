@@ -1,3 +1,4 @@
+// Updated: 2026-12-07 - Exercise cards ease their shadow, outline the photo, and balance the title.
 import Image from "next/image";
 import Link from "next/link";
 import { Dumbbell } from "lucide-react";
@@ -36,7 +37,7 @@ export const ExerciseGridCard = ({
   const exerciseHref = `${STYRKEOEVELSER_PATH}/${slug}`;
 
   return (
-    <article className="group relative flex h-full flex-col overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm transition-shadow group-hover:shadow-md">
+    <article className="group relative flex h-full flex-col overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm transition-shadow duration-150 ease-[var(--ease-out)] motion-reduce:transition-none [@media(hover:hover)_and_(pointer:fine)]:hover:shadow-md">
       <Link
         href={exerciseHref}
         className="absolute inset-0 z-[1] rounded-xl focus:outline-none focus-visible:ring-2 focus-visible:ring-logo-blue focus-visible:ring-offset-2"
@@ -49,7 +50,7 @@ export const ExerciseGridCard = ({
             src={previewImage}
             alt={previewImageAlt ?? title}
             fill
-            className="object-cover transition-transform duration-200 group-hover:scale-[1.02]"
+            className="object-cover outline outline-1 -outline-offset-1 outline-black/10"
             sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
           />
         ) : (
@@ -67,8 +68,8 @@ export const ExerciseGridCard = ({
           bodyParts.length === 0 && !equipment ? "pb-4" : ""
         }`}
       >
-        <h3 className="text-base font-bold text-gray-900 sm:text-lg">{title}</h3>
-        <p className="line-clamp-3 min-h-0 flex-1 text-sm leading-relaxed text-gray-600">
+        <h3 className="text-balance text-base font-bold text-gray-900 sm:text-lg">{title}</h3>
+        <p className="line-clamp-3 min-h-0 flex-1 text-pretty text-sm leading-relaxed text-gray-600">
           {description}
         </p>
       </div>
