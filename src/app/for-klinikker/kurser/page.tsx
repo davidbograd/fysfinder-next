@@ -1,13 +1,12 @@
-// Updated: 2026-10-19 - Evergreen meta title; H1 carries the 2026-2027 period; breadcrumbs start at For klinikker.
+// Updated: 2026-12-07 - Agenda lists course URLs; each event's schema lives on its own page.
 import { Metadata } from "next";
 import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
 import { CourseOverview } from "@/components/features/kurser/CourseOverview";
 import {
   COURSE_CONTACT_HREF,
-  buildCourseEventSchema,
   courseDataset,
   formatCheckedOnDate,
-  getStructuredDataCourses,
+  getCourseAbsoluteUrl,
   getPastCourses,
   getTodayIsoInCopenhagen,
   getUpcomingCourses,
@@ -90,17 +89,12 @@ export default function CoursesPage() {
       url: PAGE_URL,
       mainEntity: {
         "@type": "ItemList",
-        itemListElement: getStructuredDataCourses(upcomingCourses).map(
-          (course, index) => ({
-            "@type": "ListItem",
-            position: index + 1,
-            item: buildCourseEventSchema(
-              course,
-              PAGE_URL,
-              provider_abbreviations,
-            ),
-          }),
-        ),
+        itemListElement: upcomingCourses.map((course, index) => ({
+          "@type": "ListItem",
+          position: index + 1,
+          name: course.title,
+          url: getCourseAbsoluteUrl(course),
+        })),
       },
     },
   ];

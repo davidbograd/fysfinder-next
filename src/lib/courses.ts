@@ -1,4 +1,4 @@
-// Updated: 2026-10-11 - Regions/topics for the expanded dataset; qualified Online/Hybrid formats in JSON-LD.
+// Updated: 2026-12-07 - Event schema is one physical course per URL, with end date and price.
 import courseData from "@/content/kurser/kurser.json";
 import { getCopenhagenDateParts } from "@/lib/calendar-month";
 import { slugify } from "@/app/utils/slugify";
@@ -221,6 +221,32 @@ export function getCourseAnchorId(course: Course): string {
   return slugify(course.id);
 }
 
+export function getCourseSlug(course: Course): string {
+  return slugify(course.id);
+}
+
+export function getCoursePath(course: Course): string {
+  return `/for-klinikker/kurser/${getCourseSlug(course)}`;
+}
+
+export function getCourseAbsoluteUrl(course: Course): string {
+  return `https://www.fysfinder.dk${getCoursePath(course)}`;
+}
+
+export function getCourseBySlug(slug: string): Course | undefined {
+  return courseDataset.courses.find((course) => getCourseSlug(course) === slug);
+}
+
+// Google's event rich result only accepts a physical place. Online courses stay
+// on the agenda, but they are not marked up as events.
+export function isCourseEligibleForEventSchema(course: Course): boolean {
+  return (
+    !course.requires_review &&
+    !course.format.startsWith("Online") &&
+    Boolean(course.location)
+  );
+}
+
 export function formatCourseLocation(location: string | null): string {
   if (!location) return "Sted ikke oplyst";
   return location.charAt(0).toUpperCase() + location.slice(1);
@@ -256,35 +282,93 @@ function getAttendanceMode(format: string): string {
   return "https://schema.org/OfflineEventAttendanceMode";
 }
 
+const OFFER_AVAILABILITY: Record<string, string> = {
+  "Tilmelding åben": "https://schema.org/InStock",
+  Venteliste: "https://schema.org/SoldOut",
+  "Tilmeldingsfrist passeret": "https://schema.org/SoldOut",
+  "Lukket for tilmelding": "https://schema.org/SoldOut",
+  "Tilmelding endnu ikke åben": "https://schema.org/PreOrder",
+};
+
+// "3.400,00 kr. medlem / 3700,00 kr. øvrige" -> 3400. Unknown prices stay off the offer.
+export function getCourseLowestPrice(priceText: string | null): number | null {
+  if (!priceText) return null;
+  const trimmed = priceText.trim();
+  if (/ikke verificeret/i.test(trimmed)) return null;
+  if (/^gratis$/i.test(trimmed)) return 0;
+
+  const matches = trimmed.match(
+    /\d{1,3}(?:\.\d{3})+(?:,\d{2})?|\d+(?:,\d{2})?/g,
+  );
+  if (!matches) return null;
+
+  const prices = matches
+    .map((raw) => Number(raw.replace(/\./g, "").replace(",", ".")))
+    .filter((price) => Number.isFinite(price));
+  if (prices.length === 0) return null;
+  return Math.min(...prices);
+}
+
+function buildCourseEventDescription(
+  course: Course,
+  abbreviations: Record<string, string>,
+): string {
+  const when = formatCourseDateDetails(course.date_details);
+  const where = formatCourseLocation(course.location);
+  const provider = abbreviations[course.provider] ?? course.provider;
+  const summary = `${course.title} afholdes ${when} i ${where}. Udbyder: ${provider}.`;
+  const note = getPublicCourseNote(course);
+  return note ? `${summary} ${note}` : summary;
+}
+
+function buildCourseOffer(course: Course) {
+  const price = getCourseLowestPrice(course.price_text);
+  if (price === null) return null;
+
+  const availability = OFFER_AVAILABILITY[course.status];
+  return {
+    "@type": "Offer" as const,
+    url: course.source_url,
+    price,
+    priceCurrency: "DKK",
+    ...(availability ? { availability } : {}),
+  };
+}
+
 export function buildCourseEventSchema(
   course: Course,
-  pageUrl: string,
   abbreviations: Record<string, string>,
 ) {
-  const isOnline = course.format.startsWith("Online");
+  if (!isCourseEligibleForEventSchema(course) || !course.location) return null;
+
+  const endDate = getCourseEndDate(course);
+  const offer = buildCourseOffer(course);
+  const locality = formatCourseLocation(course.location);
+
   return {
-    "@type": "Event",
+    "@type": "Event" as const,
     name: course.title,
+    description: buildCourseEventDescription(course, abbreviations),
     startDate: course.start_date,
+    ...(endDate ? { endDate } : {}),
     eventStatus: "https://schema.org/EventScheduled",
     eventAttendanceMode: getAttendanceMode(course.format),
-    url: `${pageUrl}#${getCourseAnchorId(course)}`,
-    location: isOnline
-      ? { "@type": "VirtualLocation", url: course.source_url }
-      : {
-          "@type": "Place",
-          name: formatCourseLocation(course.location),
-          address: {
-            "@type": "PostalAddress",
-            addressLocality: formatCourseLocation(course.location),
-            addressCountry: "DK",
-          },
-        },
+    url: getCourseAbsoluteUrl(course),
+    location: {
+      "@type": "Place" as const,
+      name: locality,
+      address: {
+        "@type": "PostalAddress" as const,
+        addressLocality: locality,
+        addressCountry: "DK",
+      },
+    },
     organizer: {
-      "@type": "Organization",
+      "@type": "Organization" as const,
       name: abbreviations[course.provider] ?? course.provider,
       url: new URL(course.source_url).origin,
     },
+    ...(offer ? { offers: offer } : {}),
   };
 }
 
@@ -442,6 +526,49 @@ function parseWrittenRangeDays(dateDetails: string): number | null {
   return totalDays;
 }
 
+function toIsoDate(year: number, month: number, day: number): string {
+  return `${year}-${String(month).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
+}
+
+function parseNumericEndDate(dateDetails: string): string | null {
+  const match =
+    /^(\d{1,2})-(\d{1,2})-(\d{4}) til (\d{1,2})-(\d{1,2})-(\d{4})$/.exec(
+      dateDetails.trim(),
+    );
+  if (!match) return null;
+  return toIsoDate(Number(match[6]), Number(match[5]), Number(match[4]));
+}
+
+// The last written day is the end. "5.–7. og 27.–28. november 2026" ends 28 November.
+function parseWrittenEndDate(dateDetails: string): string | null {
+  const yearMatch = /^(.+) (\d{4})$/.exec(dateDetails.trim());
+  if (!yearMatch) return null;
+
+  const year = Number(yearMatch[2]);
+  const segments = yearMatch[1].split(" og ").map((segment) => segment.trim());
+  const lastSegment = segments[segments.length - 1];
+  const match =
+    /^(\d{1,2})\.(?:\s*([a-zæøå]+))?(?:\s*[–-]\s*(\d{1,2})\.(?:\s*([a-zæøå]+))?)?$/i.exec(
+      lastSegment,
+    );
+  if (!match) return null;
+
+  const endDay = Number(match[3] ?? match[1]);
+  const monthName = (match[4] ?? match[2])?.toLowerCase();
+  if (!monthName) return null;
+  const month = MONTH_NUMBERS[monthName];
+  if (!month) return null;
+  return toIsoDate(year, month, endDay);
+}
+
+export function getCourseEndDate(course: Course): string | null {
+  const endDate =
+    parseNumericEndDate(course.date_details) ??
+    parseWrittenEndDate(course.date_details);
+  if (!endDate || endDate < course.start_date) return null;
+  return endDate;
+}
+
 export function getCourseDurationDays(course: Course): number | null {
   if (/^Perioden er/.test(course.notes)) return null;
   const details = course.date_details.trim();
@@ -537,11 +664,7 @@ export function filterCourses(
   });
 }
 
-// Only verified courses with a known place are marked up as events.
+// Verified courses at a physical place. Online-only courses are excluded.
 export function getStructuredDataCourses(courses: Course[]): Course[] {
-  return courses.filter(
-    (course) =>
-      !course.requires_review &&
-      (course.format.startsWith("Online") || Boolean(course.location)),
-  );
+  return courses.filter(isCourseEligibleForEventSchema);
 }

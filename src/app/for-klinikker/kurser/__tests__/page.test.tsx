@@ -1,4 +1,4 @@
-// Updated: 2026-10-19 - Covers the evergreen meta title, single H1 and heading hierarchy.
+// Updated: 2026-12-07 - The agenda lists course URLs and does not embed Event schema.
 import { render, screen } from "@testing-library/react";
 import CoursesPage, { metadata } from "../page";
 
@@ -89,6 +89,14 @@ describe("/for-klinikker/kurser page", () => {
     expect(
       breadcrumbList.itemListElement.map((item: { name: string }) => item.name),
     ).toEqual(["For klinikker", "Kurser"]);
+
+    const collection = jsonLd.find(
+      (entry: { "@type": string }) => entry["@type"] === "CollectionPage",
+    );
+    expect(JSON.stringify(collection)).not.toContain('"@type":"Event"');
+    expect(collection.mainEntity.itemListElement[0].url).toMatch(
+      /^https:\/\/www\.fysfinder\.dk\/for-klinikker\/kurser\/ffk-/,
+    );
   });
 
   it("uses the evergreen meta title and keeps the canonical", () => {

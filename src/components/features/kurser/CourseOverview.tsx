@@ -1,4 +1,4 @@
-// Updated: 2026-10-19 - Month h2 contains only the month label; the course count sits beside it.
+// Updated: 2026-12-07 - Each course links to its own page, where the Event schema lives.
 "use client";
 
 import {
@@ -37,6 +37,7 @@ import {
   formatCourseLocation,
   getCourseAnchorId,
   getCourseDurationDays,
+  getCoursePath,
   getCourseRegion,
   getCourseStatusBadge,
   getCourseTopics,
@@ -493,6 +494,9 @@ function CourseItem({
               Se kurset hos udbyder
               <ExternalLink aria-hidden="true" className="ml-2 h-4 w-4" />
             </a>
+          </Button>
+          <Button asChild variant="outline">
+            <Link href={getCoursePath(course)}>Kursusside</Link>
           </Button>
           <CopyLinkButton anchorId={anchorId} />
         </div>

@@ -1,4 +1,4 @@
-// Updated: 2026-10-11 - Also covers qualified attendance formats and the neuroaffective topic fix.
+// Updated: 2026-12-07 - Event schema is a physical course on its own URL, with end date and price.
 import {
   Course,
   EMPTY_COURSE_FILTERS,
@@ -7,6 +7,8 @@ import {
   filterCourses,
   formatCourseDateDetails,
   getCourseDurationDays,
+  getCourseEndDate,
+  getCourseLowestPrice,
   getCourseTopics,
   getCourseRegion,
   getPastCourses,
@@ -272,45 +274,108 @@ describe("filterCourses", () => {
   });
 });
 
+describe("getCourseEndDate", () => {
+  it.each([
+    ["1. november 2026", "2026-11-01", "2026-11-01"],
+    ["23.–24. oktober 2026", "2026-10-23", "2026-10-24"],
+    ["20-10-2026 til 21-10-2026", "2026-10-20", "2026-10-21"],
+    ["29. oktober–1. november 2026", "2026-10-29", "2026-11-01"],
+    ["5.–7. og 27.–28. november 2026", "2026-11-05", "2026-11-28"],
+    ["30. december–2. januar 2027", "2026-12-30", "2027-01-02"],
+  ])("ends %s (from %s) on %s", (dateDetails, startDate, endDate) => {
+    expect(
+      getCourseEndDate(
+        makeCourse({ date_details: dateDetails, start_date: startDate }),
+      ),
+    ).toBe(endDate);
+  });
+
+  it("omits an end date when the period is not a concrete range", () => {
+    expect(
+      getCourseEndDate(
+        makeCourse({
+          date_details: "Start 20. maj 2027; slutdato ikke fastslået",
+          start_date: "2027-05-20",
+        }),
+      ),
+    ).toBeNull();
+  });
+});
+
+describe("getCourseLowestPrice", () => {
+  it.each([
+    ["1.000 kr.", 1000],
+    ["3.400,00 kr. medlem / 3700,00 kr. øvrige", 3400],
+    ["4.350–4.845 kr.", 4350],
+    ["Gratis", 0],
+    ["Ikke verificeret", null],
+    [null, null],
+  ])("reads %s as %s", (priceText, price) => {
+    expect(getCourseLowestPrice(priceText)).toBe(price);
+  });
+});
+
 describe("course structured data", () => {
-  it("only marks up verified courses with a known place", () => {
+  it("only marks up verified courses at a physical place", () => {
     const courses = [
       makeCourse({ id: "ok" }),
       makeCourse({ id: "review", requires_review: true }),
       makeCourse({ id: "no-place", location: null }),
+      makeCourse({ id: "online", format: "Online", location: "Online" }),
+      makeCourse({ id: "hybrid", format: "Hybrid", location: "Aarhus" }),
     ];
 
-    expect(getStructuredDataCourses(courses).map((c) => c.id)).toEqual(["ok"]);
+    expect(getStructuredDataCourses(courses).map((c) => c.id)).toEqual([
+      "ok",
+      "hybrid",
+    ]);
   });
 
-  it("links each event to its anchor on the pillar page", () => {
-    const schema = buildCourseEventSchema(
-      makeCourse({ id: "FFK-001" }),
-      "https://www.fysfinder.dk/for-klinikker/kurser",
-      { DSSF: "Dansk Selskab for Sportsfysioterapi" },
-    );
+  it("describes one event on its own page", () => {
+    const schema = buildCourseEventSchema(makeCourse({ id: "FFK-001" }), {
+      DSSF: "Dansk Selskab for Sportsfysioterapi",
+    });
 
     expect(schema).toMatchObject({
       "@type": "Event",
       startDate: "2026-11-01",
-      url: "https://www.fysfinder.dk/for-klinikker/kurser#ffk-001",
+      endDate: "2026-11-01",
+      url: "https://www.fysfinder.dk/for-klinikker/kurser/ffk-001",
       organizer: { name: "Dansk Selskab for Sportsfysioterapi" },
+      location: {
+        "@type": "Place",
+        address: { addressLocality: "Odense", addressCountry: "DK" },
+      },
+      offers: {
+        "@type": "Offer",
+        price: 1000,
+        priceCurrency: "DKK",
+        url: "https://www.sportsfysioterapi.dk/kursus",
+      },
     });
+    expect(schema?.description).toContain("Odense");
   });
 
-  it.each([
-    ["Hybrid / se udbyder", "https://schema.org/MixedEventAttendanceMode"],
-    [
-      "Online med live-sessioner",
-      "https://schema.org/OnlineEventAttendanceMode",
-    ],
-  ])("maps the %s format to %s", (format, attendanceMode) => {
+  it("does not mark an online-only course as an event", () => {
+    expect(
+      buildCourseEventSchema(
+        makeCourse({
+          format: "Online med live-sessioner",
+          location: "Online",
+        }),
+        {},
+      ),
+    ).toBeNull();
+  });
+
+  it("maps a hybrid course to mixed attendance", () => {
     const schema = buildCourseEventSchema(
-      makeCourse({ format }),
-      "https://www.fysfinder.dk/for-klinikker/kurser",
+      makeCourse({ format: "Hybrid / se udbyder", location: "Odense" }),
       {},
     );
 
-    expect(schema.eventAttendanceMode).toBe(attendanceMode);
+    expect(schema?.eventAttendanceMode).toBe(
+      "https://schema.org/MixedEventAttendanceMode",
+    );
   });
 });
