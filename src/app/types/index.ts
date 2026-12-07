@@ -1,5 +1,5 @@
 // Shared application types
-// Updated: clinics carry structured `opening_hours`; the Danish day columns are legacy
+// Updated: 2026-12-07 - Clinics may carry town-centre coordinates for the find-page map fallback.
 
 import type { OpeningHours } from "@/lib/opening-hours";
 
@@ -56,6 +56,9 @@ export interface Clinic {
   longitude?: number | null;
   clinic_latitude?: number | null;
   clinic_longitude?: number | null;
+  /** Town centre. Used as a map pin only when the clinic itself has no coordinates. */
+  city_latitude?: number | null;
+  city_longitude?: number | null;
   google_place_id?: string | null;
   city_id?: string | null;
   logo_url?: string | null;

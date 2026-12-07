@@ -1,5 +1,5 @@
 // Location listing data fetching shared by the find page and load-more action.
-// Updated: 2026-09-06 - Extracted so pagination does not import the page module.
+// Updated: 2026-12-07 - Ungeocoded clinics pick up their town centre so the find-page map can still render.
 
 import { cache } from "react";
 import {
@@ -19,6 +19,10 @@ import {
   sortClinicsByPolicy,
 } from "@/lib/clinic-entitlements";
 import { CACHE_TIMES } from "@/lib/cache-config";
+import {
+  applyCityCoordinateFallbacks,
+  clinicHasMapCoordinates,
+} from "@/lib/location-listing";
 import { LocationFilters } from "@/app/find/fysioterapeut/filter-utils";
 
 type FetchRetryOptions = RequestInit & {
@@ -101,6 +105,59 @@ export function orderCityOnlineClinics<T extends { clinics_id: string }>(
     ...localClinics,
     ...nationalClinics.filter((clinic) => !localIds.has(clinic.clinics_id)),
   ];
+}
+
+const CITY_COORDINATE_CHUNK_SIZE = 80;
+
+interface CityCoordinateRow {
+  id: string;
+  latitude: number | null;
+  longitude: number | null;
+}
+
+async function fetchCityCoordinatesById(
+  cityIds: string[],
+  fetchOptions: FetchRetryOptions
+): Promise<Map<string, { latitude: number; longitude: number }>> {
+  const coordinates = new Map<string, { latitude: number; longitude: number }>();
+  const uniqueIds = [...new Set(cityIds)];
+
+  for (let index = 0; index < uniqueIds.length; index += CITY_COORDINATE_CHUNK_SIZE) {
+    const chunk = uniqueIds.slice(index, index + CITY_COORDINATE_CHUNK_SIZE);
+    const url = `${process.env.NEXT_PUBLIC_SUPABASE_URL}/rest/v1/cities?select=id,latitude,longitude&id=in.(${chunk.join(",")})`;
+    const rows = (await fetchWithRetry(url, fetchOptions)) as CityCoordinateRow[] | null;
+    if (!Array.isArray(rows)) continue;
+
+    for (const row of rows) {
+      if (typeof row?.id !== "string") continue;
+      if (typeof row.latitude !== "number" || typeof row.longitude !== "number") continue;
+      coordinates.set(row.id, {
+        latitude: row.latitude,
+        longitude: row.longitude,
+      });
+    }
+  }
+
+  return coordinates;
+}
+
+async function withCityCoordinateFallbacks(
+  clinics: Clinic[],
+  fetchOptions: FetchRetryOptions
+): Promise<Clinic[]> {
+  const cityIds = clinics.flatMap((clinic) => {
+    if (clinicHasMapCoordinates(clinic) || !clinic.city_id) return [];
+    return [clinic.city_id];
+  });
+  if (cityIds.length === 0) return clinics;
+
+  try {
+    const coordinates = await fetchCityCoordinatesById(cityIds, fetchOptions);
+    return applyCityCoordinateFallbacks(clinics, coordinates);
+  } catch (error) {
+    console.error("City coordinate fallback failed:", error);
+    return clinics;
+  }
 }
 
 function mapValidClinics(clinicsData: unknown): Clinic[] {
@@ -355,8 +412,15 @@ async function fetchLocationDataUncached(
       nearbyRankingPolicy,
     };
 
-    if (locationSlug === "danmark") return fetchDanmarkLocationData(context);
-    return fetchCityLocationData(context);
+    const pageData =
+      locationSlug === "danmark"
+        ? await fetchDanmarkLocationData(context)
+        : await fetchCityLocationData(context);
+
+    return {
+      ...pageData,
+      clinics: await withCityCoordinateFallbacks(pageData.clinics, fetchOptions),
+    };
   } catch {
     return {
       city: null,
