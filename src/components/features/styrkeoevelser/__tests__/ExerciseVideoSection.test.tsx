@@ -31,7 +31,7 @@ describe("ExerciseVideoSection", () => {
     );
   });
 
-  it("loops silently inline so a demo clip needs no sound or fullscreen", () => {
+  it("loops with sound on, since the visitor starts playback", () => {
     const { container } = render(
       <ExerciseVideoSection videoUrl={MP4_URL} title="Squat" />
     );
@@ -40,7 +40,9 @@ describe("ExerciseVideoSection", () => {
     expect(video).toHaveAttribute("loop");
     expect(video).toHaveAttribute("controls");
     expect(video).toHaveAttribute("preload", "metadata");
-    expect((video as HTMLVideoElement).muted).toBe(true);
+    expect(video).not.toHaveAttribute("muted");
+    expect((video as HTMLVideoElement).muted).toBe(false);
+    expect((video as HTMLVideoElement).volume).toBe(1);
   });
 
   it("hides the download and picture-in-picture controls on licensed footage", () => {
