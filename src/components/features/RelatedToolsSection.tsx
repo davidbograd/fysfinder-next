@@ -1,3 +1,4 @@
+// Updated: 2026-12-07 - Related tool cards ease their shadow only for a fine pointer.
 import Link from "next/link";
 import Image from "next/image";
 import { getRelatedTools, type ToolSlug } from "@/lib/tools/registry";
@@ -25,7 +26,7 @@ const RelatedToolsSection = ({
       <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
         {relatedTools.map((tool) => (
           <Link key={tool.href} href={tool.href} className="group h-full">
-            <div className="bg-white rounded-lg shadow-sm border border-gray-200 overflow-hidden transition-all duration-200 ease-in-out group-hover:shadow-md group-hover:-translate-y-1 h-full flex flex-col">
+            <div className="flex h-full flex-col overflow-hidden rounded-lg border border-gray-200 bg-white shadow-sm transition-shadow duration-150 ease-[var(--ease-out)] motion-reduce:transition-none [@media(hover:hover)_and_(pointer:fine)]:group-hover:shadow-md">
               <div className="relative aspect-[16/9] flex-shrink-0">
                 <Image
                   src={tool.imageUrl}

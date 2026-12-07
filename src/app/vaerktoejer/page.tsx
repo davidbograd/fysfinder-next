@@ -1,3 +1,4 @@
+// Updated: 2026-12-07 - Tool cards deepen their shadow only for a fine pointer.
 import { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
@@ -12,7 +13,7 @@ import {
 function ToolCard({ tool }: { tool: Tool }) {
   return (
     <Link href={tool.href} className="group">
-      <div className="bg-white rounded-lg shadow-md overflow-hidden transition-transform duration-200 ease-in-out group-hover:shadow-lg group-hover:-translate-y-1">
+      <div className="overflow-hidden rounded-lg bg-white shadow-md transition-shadow duration-150 ease-[var(--ease-out)] motion-reduce:transition-none [@media(hover:hover)_and_(pointer:fine)]:group-hover:shadow-lg">
         <div className="relative aspect-[16/9]">
           <Image
             src={tool.imageUrl}

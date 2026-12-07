@@ -1,3 +1,4 @@
+// Updated: 2026-12-07 - Specialty chips no longer scale on hover.
 import Link from "next/link";
 import { Badge } from "@/components/ui/badge";
 import { Clinic } from "@/app/types";
@@ -21,7 +22,6 @@ export function ClinicSpecialties({ clinic }: ClinicSpecialtiesProps) {
               <Link
                 key={specialty.specialty_id}
                 href={`/find/fysioterapeut/danmark/${specialty.specialty_name_slug}`}
-                className="transition-transform hover:scale-105"
               >
                 <Badge
                   variant="secondary"

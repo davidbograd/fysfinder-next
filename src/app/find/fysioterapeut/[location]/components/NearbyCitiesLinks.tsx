@@ -1,5 +1,4 @@
-// NearbyCitiesLinks - internal link cluster to nearby towns, shown under the nearby-clinics
-// section heading. Every link is rendered server-side so crawlers see the whole cluster.
+// Updated: 2026-12-07 - Nearby-city links no longer scale on hover, so a tap does not leave the chip enlarged.
 
 import Link from "next/link";
 import { Badge } from "@/components/ui/badge";
@@ -19,7 +18,6 @@ export function NearbyCitiesLinks({ cities }: NearbyCitiesLinksProps) {
         <Link
           key={city.id}
           href={`/find/fysioterapeut/${city.bynavn_slug}`}
-          className="transition-transform hover:scale-105"
         >
           <Badge
             variant="secondary"

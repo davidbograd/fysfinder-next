@@ -1,3 +1,4 @@
+// Updated: 2026-12-07 - Specialty links no longer scale on hover.
 "use client";
 
 // Updated: 2026-09-06 - Accept precomputed specialty counts so find pages do not serialize every clinic.
@@ -51,7 +52,7 @@ export function SpecialtiesList({
             <Link
               key={specialty.specialty_id}
               href={`/find/fysioterapeut/${city.bynavn_slug}/${specialty.specialty_name_slug}`}
-              className={`transition-transform hover:scale-105 ${
+              className={`${
                 shouldHideOnMobile ? "hidden md:inline-block" : ""
               } ${shouldHideOnDesktop ? "md:hidden" : ""}`}
             >

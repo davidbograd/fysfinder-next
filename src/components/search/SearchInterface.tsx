@@ -1,4 +1,4 @@
-// Updated: 2026-10-08 - Online fysioterapi is a ?online=true filter chip like the others.
+// Updated: 2026-12-07 - Desktop Find keeps its width while searching and uses the shared press scale.
 "use client";
 
 import React, { useState, Suspense } from "react";
@@ -12,6 +12,8 @@ import {
 import { LocationSearch } from "./SearchInput/LocationSearch";
 import { SpecialtySearch } from "./SearchInput/SpecialtySearch";
 import { SearchButton } from "./SearchButton";
+import { Button } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
 import { BookHeart, Check, Search } from "lucide-react";
 
 interface SearchInterfaceProps {
@@ -49,28 +51,33 @@ function InlineSearchButton() {
   const isDisabled = isSearching;
 
   return (
-    <button
+    <Button
       onClick={handleClick}
       disabled={isDisabled}
-      className={`
-        py-3 px-8 rounded-full transition-colors duration-200 inline-flex items-center justify-center gap-2 text-[18px] font-normal
-        ${
-          isDisabled
-            ? "bg-[#c5cbc9] text-[#6d7875] cursor-not-allowed"
-            : "bg-[#0b5b43] hover:bg-[#084c39] text-white cursor-pointer"
-        }
-      `}
       aria-label={isSearching ? "Søger..." : "Find"}
+      className="h-auto gap-2 bg-[#0b5b43] px-8 py-3 text-[18px] font-normal text-white hover:bg-[#084c39] disabled:bg-[#c5cbc9] disabled:text-[#6d7875] disabled:opacity-100"
     >
-      {isSearching ? (
-        <div className="animate-spin rounded-full h-5 w-5 border-b-2 border-white"></div>
-      ) : (
-        <>
-          <Search className="w-6 h-6" />
+      <span className="relative inline-flex items-center justify-center">
+        <span
+          className={cn(
+            "inline-flex items-center gap-2",
+            isSearching && "invisible"
+          )}
+          aria-hidden={isSearching}
+        >
+          <Search className="h-6 w-6" />
           <span className="leading-none">Find</span>
-        </>
-      )}
-    </button>
+        </span>
+        {isSearching ? (
+          <span
+            className="absolute inset-0 flex items-center justify-center"
+            aria-hidden
+          >
+            <span className="h-5 w-5 animate-[spin_0.6s_linear_infinite] rounded-full border-b-2 border-white" />
+          </span>
+        ) : null}
+      </span>
+    </Button>
   );
 }
 
@@ -251,10 +258,7 @@ function MigrationContent({
 
           {/* Search Button (Mobile Only - Desktop uses inline button) */}
           <div className="mt-4 flex md:hidden">
-            <SearchButton
-              text="Find"
-              className="w-full bg-[#0b5b43] hover:bg-[#084c39] text-white px-8 py-3 rounded-full font-medium transition-colors duration-200 shadow-sm hover:shadow-md"
-            />
+            <SearchButton text="Find" className="w-full" />
           </div>
         </>
       )}
@@ -262,10 +266,7 @@ function MigrationContent({
       {/* Mobile Search Button for Homepage (when no filters) */}
       {!showFilters && (
         <div className="flex md:hidden justify-center mt-4">
-          <SearchButton
-            text="Find"
-              className="bg-[#0b5b43] hover:bg-[#084c39] text-white px-8 py-3 rounded-full font-medium shadow-sm w-full transition-colors"
-          />
+          <SearchButton text="Find" className="w-full" />
         </div>
       )}
     </div>

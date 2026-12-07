@@ -1,4 +1,4 @@
-// Updated: 2026-09-06 - Pass server specialties into header search so the specialty field does not refetch.
+// Updated: 2026-12-07 - Header shadow eases on its own, the Mere menu grows from the trigger, and mobile sheets enter and exit.
 "use client";
 
 import Link from "next/link";
@@ -7,6 +7,7 @@ import SiteLogo from "@/components/ui/Icons/SiteLogo";
 import { Button } from "@/components/ui/button";
 import { Menu, X, User, LogOut, ChevronDown } from "lucide-react";
 import { useState, useEffect } from "react";
+import { cn } from "@/lib/utils";
 import type { AuthChangeEvent, Session } from "@supabase/supabase-js";
 import { UserMenu } from "@/components/auth/UserMenu";
 import { createClient } from "@/app/utils/supabase/client";
@@ -22,6 +23,43 @@ interface HeaderProps {
   specialties?: Specialty[];
 }
 
+const usePresence = (isOpen: boolean) => {
+  const [isRendered, setIsRendered] = useState(false);
+  const [isVisible, setIsVisible] = useState(false);
+  const [previousOpen, setPreviousOpen] = useState(isOpen);
+
+  if (isOpen !== previousOpen) {
+    setPreviousOpen(isOpen);
+    if (isOpen) {
+      setIsRendered(true);
+      setIsVisible(false);
+    } else {
+      setIsVisible(false);
+    }
+  }
+
+  useEffect(() => {
+    if (!isRendered) return;
+
+    const reduceMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+
+    if (isOpen) {
+      const frame = requestAnimationFrame(() => setIsVisible(true));
+      return () => cancelAnimationFrame(frame);
+    }
+
+    const timeout = window.setTimeout(
+      () => setIsRendered(false),
+      reduceMotion ? 0 : 150
+    );
+    return () => window.clearTimeout(timeout);
+  }, [isOpen, isRendered]);
+
+  return { isRendered, isVisible };
+};
+
 export default function Header({
   totalClinics,
   specialtyCount,
@@ -35,6 +73,8 @@ export default function Header({
   const [isLoggedIn, setIsLoggedIn] = useState(false);
   const [userDisplayName, setUserDisplayName] = useState<string | null>(null);
   const [isScrolled, setIsScrolled] = useState(false);
+  const menuPresence = usePresence(isMenuOpen);
+  const searchPresence = usePresence(isMobileSearchOpen);
 
   const isHomePage = pathname === "/";
   const isSearchFirstDesktopVariant =
@@ -71,12 +111,12 @@ export default function Header({
 
   useEffect(() => {
     document.body.style.overflow =
-      isMenuOpen || isMobileSearchOpen ? "hidden" : "unset";
+      menuPresence.isRendered || searchPresence.isRendered ? "hidden" : "unset";
 
     return () => {
       document.body.style.overflow = "unset";
     };
-  }, [isMenuOpen, isMobileSearchOpen]);
+  }, [menuPresence.isRendered, searchPresence.isRendered]);
 
   useEffect(() => {
     if (!isMobileSearchOpen) return;
@@ -195,13 +235,13 @@ export default function Header({
   return (
     <>
       <header
-        className={`z-50 transition-all duration-300 ${
+        className={`z-50 transition-[background-color,box-shadow] duration-150 ease-[var(--ease-out)] motion-reduce:transition-none ${
           isHomePage
             ? `fixed inset-x-0 ${isScrolled ? "top-0 bg-[#f8f7f2]/95 backdrop-blur-sm shadow-[0px_8px_15px_rgba(11,59,60,0.1)]" : "top-0 bg-transparent"}`
             : `sticky top-0 bg-[#f8f7f2]/95 backdrop-blur-sm ${isScrolled ? "shadow-[0px_8px_15px_rgba(11,59,60,0.1)]" : ""}`
         }`}
       >
-        <div className="max-w-[1440px] mx-auto px-5 sm:px-6 lg:px-8 flex flex-row justify-between items-center h-14 sm:h-16 transition-all duration-300">
+        <div className="max-w-[1440px] mx-auto px-5 sm:px-6 lg:px-8 flex flex-row justify-between items-center h-14 sm:h-16">
           <div className="flex items-center gap-4">
             <Link href={isLoggedIn ? "/dashboard" : "/"} className="inline-block">
               <SiteLogo />
@@ -240,14 +280,15 @@ export default function Header({
                 <div className="group relative">
                   <button
                     type="button"
-                    className="inline-flex items-center gap-1 rounded-full px-3 py-2 text-sm font-medium text-[#3c4946] transition-colors hover:text-[#1f2b28] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0b5b43]/30"
+                    className="inline-flex items-center gap-1 rounded-full px-3 py-2 text-sm font-medium text-[#3c4946] transition-[color,transform,scale] duration-150 ease-[var(--ease-out)] hover:text-[#1f2b28] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0b5b43]/30 active:scale-[0.96] motion-reduce:transition-none"
                     aria-haspopup="true"
                     aria-label="Åbn mere menu"
                   >
                     Mere
-                    <ChevronDown className="h-4 w-4" />
+                    <ChevronDown className="h-4 w-4 transition-transform duration-150 ease-[var(--ease-out)] group-hover:rotate-180 group-focus-within:rotate-180 motion-reduce:transition-none" />
                   </button>
-                  <div className="invisible absolute right-0 top-full z-50 mt-2 w-52 translate-y-1 rounded-2xl border border-[#e3e1d8] bg-[#f8f7f2] p-2 opacity-0 shadow-[0px_10px_24px_rgba(11,59,60,0.12)] transition-all group-hover:visible group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100">
+                  <div className="invisible absolute right-0 top-full z-50 w-52 origin-top-right -mt-2 scale-95 translate-y-1 pt-2 opacity-0 transition-[opacity,transform,visibility] duration-150 ease-[var(--ease-out)] group-hover:visible group-hover:translate-y-0 group-hover:scale-100 group-hover:opacity-100 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:scale-100 group-focus-within:opacity-100 motion-reduce:transition-none">
+                    <div className="rounded-2xl border border-[#e3e1d8] bg-[#f8f7f2] p-2 shadow-[0px_10px_24px_rgba(11,59,60,0.12)]">
                     {informationalLinks.map((link) => (
                       <Link
                         key={link.href}
@@ -257,6 +298,7 @@ export default function Header({
                         {link.label}
                       </Link>
                     ))}
+                    </div>
                   </div>
                 </div>
                 {!isLoggedIn && (
@@ -314,7 +356,7 @@ export default function Header({
             )}
             <button
               onClick={toggleMenu}
-              className="p-2 text-[#3c4946] hover:text-[#1f2b28]"
+              className="p-2 text-[#3c4946] transition-[color,transform,scale] duration-150 ease-[var(--ease-out)] hover:text-[#1f2b28] active:scale-[0.96] motion-reduce:transition-none"
               aria-label="Toggle menu"
             >
               <Menu className="h-6 w-6" />
@@ -324,11 +366,17 @@ export default function Header({
       </header>
 
       {/* Mobile Menu Overlay - Moved outside header */}
-      {isMenuOpen && (
+      {menuPresence.isRendered && (
         <div
-          className={`fixed inset-0 z-[200] ${
-            isSearchFirstDesktopVariant ? "min-[1241px]:hidden" : "md:hidden"
-          }`}
+          className={cn(
+            "fixed inset-0 z-[200] transition-[opacity,transform] ease-[var(--ease-out)] motion-reduce:translate-y-0 motion-reduce:transition-none",
+            isSearchFirstDesktopVariant ? "min-[1241px]:hidden" : "md:hidden",
+            menuPresence.isVisible
+              ? "translate-y-0 opacity-100 duration-200"
+              : "pointer-events-none translate-y-2 opacity-0 duration-150"
+          )}
+          aria-hidden={!menuPresence.isVisible}
+          inert={!menuPresence.isVisible}
         >
           {/* Semi-transparent background overlay */}
           <div className="absolute inset-0 bg-[#f8f7f2]" />
@@ -342,7 +390,7 @@ export default function Header({
                   </Link>
                   <button
                     onClick={toggleMenu}
-                    className="p-2 text-[#3c4946] hover:text-[#1f2b28]"
+                    className="p-2 text-[#3c4946] transition-[color,transform,scale] duration-150 ease-[var(--ease-out)] hover:text-[#1f2b28] active:scale-[0.96] motion-reduce:transition-none"
                     aria-label="Close menu"
                   >
                     <X className="h-6 w-6" />
@@ -421,13 +469,19 @@ export default function Header({
           </div>
         </div>
       )}
-      {isMobileSearchOpen && (
+      {searchPresence.isRendered && (
         <div
-          className={`fixed inset-0 z-[250] ${
-            isSearchFirstDesktopVariant ? "min-[1241px]:hidden" : "md:hidden"
-          }`}
+          className={cn(
+            "fixed inset-0 z-[250] transition-[opacity,transform] ease-[var(--ease-out)] motion-reduce:translate-y-0 motion-reduce:transition-none",
+            isSearchFirstDesktopVariant ? "min-[1241px]:hidden" : "md:hidden",
+            searchPresence.isVisible
+              ? "translate-y-0 opacity-100 duration-200"
+              : "pointer-events-none translate-y-2 opacity-0 duration-150"
+          )}
           role="dialog"
-          aria-modal="true"
+          aria-modal={searchPresence.isVisible}
+          aria-hidden={!searchPresence.isVisible}
+          inert={!searchPresence.isVisible}
           aria-label="Søg efter fysioterapeut"
         >
           <div className="absolute inset-0 bg-[#f8f7f2]" />
@@ -443,7 +497,7 @@ export default function Header({
                 </Link>
                 <button
                   onClick={closeMobileSearchOverlay}
-                  className="p-2 text-[#3c4946] hover:text-[#1f2b28]"
+                  className="p-2 text-[#3c4946] transition-[color,transform,scale] duration-150 ease-[var(--ease-out)] hover:text-[#1f2b28] active:scale-[0.96] motion-reduce:transition-none"
                   aria-label="Luk søgning"
                 >
                   <X className="h-6 w-6" />

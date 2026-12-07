@@ -1,5 +1,5 @@
 // ClinicListingCard - Displays a single clinic in search/listing results.
-// Updated: reuses shared premium-active entitlement helper for card prominence.
+// Updated: 2026-12-07 - Map highlight eases as a shadow, and premium cards are not permanently scaled.
 
 "use client";
 
@@ -165,11 +165,12 @@ const ClinicListingCard: React.FC<Props> = ({
       onMouseEnter={handleCardMouseEnter}
       onMouseLeave={handleCardMouseLeave}
       className={cn(
-        "p-6 rounded-lg bg-white w-full transition-shadow",
+        "w-full rounded-lg bg-white p-6 transition-[box-shadow] duration-150 ease-[var(--ease-out)] motion-reduce:transition-none",
         isPremium
-          ? "border-2 border-logo-blue/30 shadow-md scale-[1.02] bg-gradient-to-r from-logo-blue/5 to-white"
+          ? "bg-gradient-to-r from-logo-blue/5 to-white shadow-[0_0_0_1px_rgba(0,0,0,0.06),0_1px_2px_-1px_rgba(0,0,0,0.06),0_2px_4px_0_rgba(0,0,0,0.04)]"
           : "border border-gray-200",
-        isMapHighlighted && "ring-2 ring-logo-blue/60 shadow-md"
+        isMapHighlighted &&
+          "shadow-[0_0_0_1px_rgba(16,69,52,0.45),0_1px_2px_-1px_rgba(16,69,52,0.12),0_8px_20px_-6px_rgba(16,69,52,0.28)]"
       )}
     >
       <div className="flex flex-col sm:flex-row sm:justify-between">
