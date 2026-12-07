@@ -1,5 +1,5 @@
 // Cookie consent banner for analytics opt-in.
-// Updated: 2026-09-10 - Update gtag Consent Mode when the visitor accepts or declines.
+// The tool feedback sheet measures `.cookie-consent-banner` so it sits above this banner on a phone.
 
 "use client";
 
@@ -44,7 +44,7 @@ export function CookieConsentBanner() {
       cookieName={COOKIE_CONSENT_COOKIE_NAME}
       expires={150}
       disableStyles={true}
-      containerClasses="fixed left-1/2 -translate-x-1/2 bottom-4 max-w-4xl w-full mx-auto bg-white rounded-lg shadow-xl p-4 text-sm flex flex-col sm:flex-row items-center gap-4 sm:items-center sm:justify-between sm:m-4"
+      containerClasses="cookie-consent-banner fixed left-1/2 -translate-x-1/2 bottom-4 max-w-4xl w-full mx-auto bg-white rounded-lg shadow-xl p-4 text-sm flex flex-col sm:flex-row items-center gap-4 sm:items-center sm:justify-between sm:m-4"
       buttonWrapperClasses="flex items-center space-x-2 shrink-0"
       buttonClasses="whitespace-nowrap px-4 py-1.5 rounded-md bg-[#104534] text-white text-xs hover:bg-[#0d3a2b] transition-colors"
       declineButtonClasses="whitespace-nowrap px-4 py-1.5 rounded-md border border-[#104534] text-[#104534] text-xs hover:bg-gray-50 transition-colors"

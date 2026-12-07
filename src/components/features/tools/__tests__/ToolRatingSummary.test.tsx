@@ -10,6 +10,7 @@ describe("ToolRatingSummary", () => {
 
     expect(screen.getByText("4,8")).toBeInTheDocument();
     expect(screen.getByText("(150 anmeldelser)")).toBeInTheDocument();
+    expect(screen.getByText("4,8").parentElement).toHaveClass("max-sm:basis-full");
   });
 
   it("moves with real ratings so the display matches the markup", () => {
