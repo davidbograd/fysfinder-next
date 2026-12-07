@@ -1,10 +1,5 @@
-// Added: 2026-04-06 - Added landing-page FAQ section using accordion with h3 question headings.
-import {
-  Accordion,
-  AccordionContent,
-  AccordionItem,
-  AccordionTrigger,
-} from "@/components/ui/accordion";
+// Updated: 2026-12-07 - Clinic landing FAQ uses the shared FAQ section (split layout + FAQ schema).
+import { FaqSection as StandardFaqSection } from "@/components/features/faq/FaqSection";
 
 interface FaqItem {
   question: string;
@@ -51,29 +46,16 @@ const faqItems: FaqItem[] = [
 
 export function FaqSection() {
   return (
-    <section className="w-full bg-background py-16 md:py-20">
-      <div className="mx-auto w-full max-w-[1440px] px-5 sm:px-6 lg:px-8">
-        <div className="grid gap-10 lg:grid-cols-[minmax(260px,420px)_1fr] lg:gap-24">
-          <div className="self-start lg:sticky lg:top-24">
-            <h2 className="text-[40px] leading-tight font-semibold text-[#1f2b28]">
-              Fysfinder FAQ
-            </h2>
-          </div>
-
-          <Accordion type="single" collapsible className="w-full">
-            {faqItems.map((item, index) => (
-              <AccordionItem key={item.question} value={`faq-${index}`}>
-                <AccordionTrigger className="text-left text-[24px] leading-snug font-medium">
-                  <h3>{item.question}</h3>
-                </AccordionTrigger>
-                <AccordionContent className="text-left text-gray-700 text-base">
-                  {item.answer}
-                </AccordionContent>
-              </AccordionItem>
-            ))}
-          </Accordion>
-        </div>
-      </div>
-    </section>
+    <StandardFaqSection
+      layout="split"
+      title="Fysfinder FAQ"
+      className="w-full bg-background py-16 md:py-20"
+      containerClassName="mx-auto w-full max-w-[1440px] px-5 sm:px-6 lg:px-8"
+      items={faqItems.map((item) => ({
+        question: item.question,
+        answer: item.answer,
+        answerText: item.answer,
+      }))}
+    />
   );
 }

@@ -1,3 +1,4 @@
+// DEXA scanning page. FAQ in the SEO markdown renders through the shared FAQ section.
 import { Metadata } from "next";
 import { TranslatorForm } from "./components/TranslatorForm";
 import { ErrorBoundary } from "./components/ErrorBoundary";
@@ -6,7 +7,7 @@ import Image from "next/image";
 import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
 import WebAppStructuredData from "@/components/seo/VaerktoejerStructuredData";
 import { getPageContent } from "@/lib/pageContent";
-import { MDXRemote } from "next-mdx-remote/rsc";
+import { MdxWithFaq } from "@/components/features/faq/MdxWithFaq";
 import { buildToolPageMdxOptions } from "@/lib/mdx/build-tool-page-mdx-options";
 import RelatedToolsSection from "@/components/features/RelatedToolsSection";
 import { TableOfContents } from "@/components/features/blog-og-ordbog/TableOfContents";
@@ -170,7 +171,7 @@ export default async function DEXAScanPage() {
                  [&>*:first-child]:mt-0
                  [&>*:last-child]:mb-0`}
           >
-            <MDXRemote
+            <MdxWithFaq
               source={pageContent}
               components={mdxComponents}
               options={buildToolPageMdxOptions(currentPagePath)}
