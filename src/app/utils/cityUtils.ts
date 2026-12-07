@@ -1,7 +1,6 @@
-// City utilities for fetching and processing city data with clinic counts
-// Updated: 2025-02-14 - Switched to static Supabase client to avoid cookies() usage
-// This allows pages using these utilities to be statically rendered (ISR/SSG)
-// Previously used the cookie-based server client which forced dynamic rendering
+// City utilities for fetching and processing city data with clinic counts.
+// Updated: 2026-12-07 - Sort specialties A–Å with Danish localeCompare for the hero search.
+// Uses the static Supabase client (no cookies) so ISR/SSG pages can call these helpers.
 
 import { createStaticClient } from "@/app/utils/supabase/static";
 
@@ -34,6 +33,12 @@ export const regions: {
   nordjylland: { name: "Nordjylland", range: [9000, 9999] },
 };
 
+function sortSpecialtiesAlphabetically(specialties: Specialty[]): Specialty[] {
+  return [...specialties].sort(
+    (a, b) => a.specialty_name.localeCompare(b.specialty_name, "da") // Danish locale: æ, ø, å after z
+  );
+}
+
 export async function fetchSpecialties(): Promise<Specialty[]> {
   const supabase = createStaticClient();
   const { data, error } = await supabase
@@ -45,7 +50,7 @@ export async function fetchSpecialties(): Promise<Specialty[]> {
     throw new Error(`Failed to fetch specialties: ${error.message}`);
   }
 
-  return data;
+  return sortSpecialtiesAlphabetically(data ?? []);
 }
 
 export async function fetchCitiesWithCounts(): Promise<CityWithCount[]> {
