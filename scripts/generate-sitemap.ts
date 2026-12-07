@@ -14,6 +14,7 @@ import {
   getBodyPartSlugs,
   getListedExerciseSlugs,
 } from "../src/lib/styrkeoevelser";
+import { courseDataset, getCoursePath } from "../src/lib/courses";
 
 config({ path: ".env.local" });
 
@@ -285,6 +286,11 @@ async function generateSitemaps() {
       priority: 0.62,
     }));
 
+    const courseUrls = courseDataset.courses.map((course) => ({
+      loc: `${DOMAIN}${getCoursePath(course)}`,
+      priority: 0.6,
+    }));
+
     // Dynamically discover tool URLs
     const toolUrls: Array<{ loc: string; priority: number }> = [];
 
@@ -386,6 +392,11 @@ async function generateSitemaps() {
       ])
     );
 
+    await fsPromises.writeFile(
+      "public/sitemap-kurser.xml",
+      await generateSitemapXML(courseUrls)
+    );
+
     // Update sitemap index
     const sitemapFiles = [
       "sitemap-static.xml",
@@ -397,6 +408,7 @@ async function generateSitemaps() {
       "sitemap-blog-posts.xml", // Add blog posts sitemap to index
       "sitemap-vaerktoejer.xml", // Add tools sitemap to index
       "sitemap-styrkeoevelser.xml",
+      "sitemap-kurser.xml",
     ];
 
     await fsPromises.writeFile(
