@@ -1,4 +1,4 @@
-// Updated: 2026-12-07 - Suggestion spinner uses the brand green. Enter still submits the first match.
+// Updated: 2026-12-07 - Empty specialty dropdown is A–Å (Danish locale); typed queries keep match ranking. Suggestion spinner uses the brand green.
 "use client";
 
 import { useState, useEffect, useRef } from "react";
@@ -22,6 +22,12 @@ interface SpecialtySearchProps {
 let specialtiesCache: Specialty[] | null = null;
 let specialtiesPromise: Promise<Specialty[]> | null = null;
 
+function sortSpecialtiesAlphabetically(items: Specialty[]): Specialty[] {
+  return [...items].sort(
+    (a, b) => a.specialty_name.localeCompare(b.specialty_name, "da") // Danish locale: æ, ø, å after z
+  );
+}
+
 // Client-side Supabase client
 const supabase = createClient();
 
@@ -29,15 +35,14 @@ const supabase = createClient();
 async function fetchSpecialties(): Promise<Specialty[]> {
   const { data, error } = await supabase
     .from("specialties")
-    .select("specialty_id, specialty_name, specialty_name_slug")
-    .order("specialty_name", { ascending: true });
+    .select("specialty_id, specialty_name, specialty_name_slug");
 
   if (error) {
     console.error("Failed to fetch specialties:", error);
     throw new Error(`Failed to fetch specialties: ${error.message}`);
   }
 
-  return data || [];
+  return sortSpecialtiesAlphabetically(data || []);
 }
 
 async function getCachedSpecialties(): Promise<Specialty[]> {
@@ -89,9 +94,10 @@ export const SpecialtySearch: React.FC<SpecialtySearchProps> = ({
   // Load specialties from the server list when provided; otherwise fetch once per session.
   useEffect(() => {
     if (initialSpecialties && initialSpecialties.length > 0) {
-      specialtiesCache = initialSpecialties;
-      setSpecialties(initialSpecialties);
-      setFilteredSpecialties(initialSpecialties);
+      const sortedSpecialties = sortSpecialtiesAlphabetically(initialSpecialties);
+      specialtiesCache = sortedSpecialties;
+      setSpecialties(sortedSpecialties);
+      setFilteredSpecialties(sortedSpecialties);
       setIsLoading(false);
       return;
     }
@@ -121,10 +127,10 @@ export const SpecialtySearch: React.FC<SpecialtySearchProps> = ({
     }
   }, [state.specialty]);
 
-  // Filter specialties based on search term
+  // Empty field stays alphabetical. Typed queries keep match ranking.
   useEffect(() => {
     if (!searchTerm) {
-      setFilteredSpecialties(specialties);
+      setFilteredSpecialties(sortSpecialtiesAlphabetically(specialties));
       return;
     }
 
