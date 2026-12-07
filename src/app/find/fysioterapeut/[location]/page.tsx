@@ -1,5 +1,5 @@
 // Location page - shared location rendering with city/specialty data fetching.
-// Updated: 2026-10-09 - Clinic signup CTA sits beside nearby clinics + SEO text (and on Danmark pages).
+// Updated: 2026-12-07 - Canonical HTML is cached for 24 hours. Filters are props; this route does not read searchParams.
 
 import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
 import { deslugify, slugify } from "@/app/utils/slugify";
@@ -22,10 +22,7 @@ import {
   generateMetaTitle,
 } from "@/lib/headers-and-metatitles";
 import { createStaticClient } from "@/app/utils/supabase/static";
-import {
-  LocationFilters,
-  parseFilters,
-} from "@/app/find/fysioterapeut/filter-utils";
+import { LocationFilters } from "@/app/find/fysioterapeut/filter-utils";
 import { fetchLocationData } from "@/app/find/fysioterapeut/[location]/fetch-location-data";
 import {
   getLocationMapClinics,
@@ -64,14 +61,17 @@ function redirectLegacyOnlineLocation(
 
 export async function generateMetadata({
   params,
-  searchParams,
 }: {
-  params: Promise<{ location: string; specialty?: string }>;
-  searchParams: Promise<{ [key: string]: string | string[] | undefined }>;
+  params: Promise<{ location: string }>;
 }): Promise<Metadata> {
+  return generateLocationMetadata(params, {});
+}
+
+export async function generateLocationMetadata(
+  params: Promise<{ location: string; specialty?: string }>,
+  filters: LocationFilters,
+): Promise<Metadata> {
   const resolvedParams = await params;
-  const resolvedSearchParams = await searchParams;
-  const filters = parseFilters(resolvedSearchParams);
   redirectLegacyOnlineLocation(
     resolvedParams.location,
     resolvedParams.specialty,
@@ -112,6 +112,13 @@ export async function generateMetadata({
   return {
     title,
     description,
+    alternates: {
+      canonical: buildSearchUrl(
+        resolvedParams.location,
+        resolvedParams.specialty,
+        filters,
+      ),
+    },
     ...buildFindPageSocialMetadata(
       title,
       description,
@@ -130,16 +137,14 @@ interface LocationPageProps {
     location: string;
     specialty?: string;
   }>;
-  searchParams: Promise<{ [key: string]: string | string[] | undefined }>;
+  filters?: LocationFilters;
 }
 
 export default async function LocationPage({
   params,
-  searchParams,
+  filters = {},
 }: LocationPageProps) {
   const resolvedParams = await params;
-  const resolvedSearchParams = await searchParams;
-  const filters = parseFilters(resolvedSearchParams);
   redirectLegacyOnlineLocation(
     resolvedParams.location,
     resolvedParams.specialty,
