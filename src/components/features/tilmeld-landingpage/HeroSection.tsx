@@ -1,4 +1,4 @@
-// Updated: 2026-12-07 - Hairline outline on the clinic hero photo.
+// Updated: 2026-08-29 - Trust list now uses cumulative users instead of monthly visitors.
 import { Button } from "@/components/ui/button";
 import { Check, Eye, Globe, Phone } from "lucide-react";
 import Image from "next/image";
@@ -88,7 +88,7 @@ export function HeroSection() {
             </Button>
           </div>
 
-          <div className="relative min-h-[320px] overflow-hidden rounded-3xl shadow-[0_12px_30px_rgba(0,0,0,0.12)] outline outline-1 -outline-offset-1 outline-black/10 lg:min-h-[420px]">
+          <div className="relative min-h-[320px] overflow-hidden rounded-3xl shadow-[0_12px_30px_rgba(0,0,0,0.12)] lg:min-h-[420px]">
             <Image
               src="/images/tilmeld/fysioterapi-flere-patienter.jpg"
               alt="Fysioterapeut behandler patient"

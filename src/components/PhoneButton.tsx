@@ -1,11 +1,9 @@
-// Updated: 2026-12-07 - Crossfade Vis nummer / Kopier, and unmask the number with a short blur.
+// Updated phone masking to preserve country code formatting when truncated.
 "use client";
 
 import React, { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
-import { CrossfadeLabel } from "@/components/ui/crossfade-label";
 import { Phone, Eye } from "lucide-react";
-import { cn } from "@/lib/utils";
 
 export interface PhoneButtonProps {
   phoneNumber: string;
@@ -73,51 +71,35 @@ export function PhoneButton({ phoneNumber, onClick }: PhoneButtonProps) {
     }
   };
 
+  const getButtonText = () => {
+    if (!isRevealed) {
+      return (
+        <span className="flex items-center gap-1">
+          <Eye className="h-4 w-4" />
+          Vis nummer
+        </span>
+      );
+    }
+    if (isMobile) {
+      return "Ring op";
+    }
+    return isCopied ? "Kopieret" : "Kopier";
+  };
+
   return (
     <Button
       variant="outline"
-      className="flex w-full items-center justify-between"
+      className="w-full flex items-center justify-between"
       onClick={handlePhoneAction}
     >
-      <div className="flex min-w-0 items-center">
-        <Phone className="mr-2 h-4 w-4 shrink-0 text-gray-400" />
-        <span className="grid min-w-0">
-          <span
-            className={cn(
-              "col-start-1 row-start-1 truncate transition-[opacity,filter] duration-[160ms] ease-[var(--ease-icon)] motion-reduce:transition-none",
-              isRevealed
-                ? "pointer-events-none opacity-0 blur-[2px]"
-                : "opacity-100 blur-none"
-            )}
-            aria-hidden={isRevealed}
-          >
-            {maskPhoneNumber(phoneNumber)}
-          </span>
-          <span
-            className={cn(
-              "col-start-1 row-start-1 truncate transition-[opacity,filter] duration-[160ms] ease-[var(--ease-icon)] motion-reduce:transition-none",
-              isRevealed
-                ? "opacity-100 blur-none"
-                : "pointer-events-none opacity-0 blur-[2px]"
-            )}
-            aria-hidden={!isRevealed}
-          >
-            {phoneNumber}
-          </span>
+      <div className="flex items-center">
+        <Phone className="mr-2 h-4 w-4 text-gray-400" />
+        <span className="truncate">
+          {isRevealed ? phoneNumber : maskPhoneNumber(phoneNumber)}
         </span>
       </div>
-      <span className="ml-2 grid text-sm text-gray-400">
-        <CrossfadeLabel active={!isRevealed}>
-          <Eye className="h-4 w-4" />
-          Vis nummer
-        </CrossfadeLabel>
-        <CrossfadeLabel active={isRevealed && isMobile}>Ring op</CrossfadeLabel>
-        <CrossfadeLabel active={isRevealed && !isMobile && !isCopied}>
-          Kopier
-        </CrossfadeLabel>
-        <CrossfadeLabel active={isRevealed && !isMobile && isCopied}>
-          Kopieret
-        </CrossfadeLabel>
+      <span className="ml-2 text-sm text-gray-400 transition-all duration-300">
+        {getButtonText()}
       </span>
     </Button>
   );

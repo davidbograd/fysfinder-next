@@ -1,4 +1,3 @@
-// Updated: 2026-12-07 - Balance the clinic name and use tabular figures for the rating.
 import { StarIcon } from "@heroicons/react/24/solid";
 import { Clinic } from "@/app/types";
 import VerifiedCheck from "@/assets/icons/verified-check.svg";
@@ -29,7 +28,7 @@ export function ClinicHeader({ clinic }: ClinicHeaderProps) {
           />
         ) : null}
         <div className="min-w-0 flex-1">
-          <h1 className="mb-4 break-words text-balance text-3xl font-semibold leading-normal md:text-4xl lg:text-5xl">
+          <h1 className="text-3xl md:text-4xl lg:text-5xl font-semibold mb-4 leading-normal">
             {clinic.klinikNavn}
             {clinic.verified_klinik && (
               <TooltipProvider delayDuration={50}>
@@ -55,7 +54,7 @@ export function ClinicHeader({ clinic }: ClinicHeaderProps) {
             {/* Review Section */}
             <div className="flex items-center">
               <StarIcon className="h-6 w-6 text-amber-500 mr-2" />
-              <span className="mr-2 font-semibold tabular-nums">
+              <span className="font-semibold mr-2">
                 {clinic.avgRating != null ? clinic.avgRating.toFixed(1) : "N/A"}
               </span>
               <span className="text-gray-500">

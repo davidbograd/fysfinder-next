@@ -1,4 +1,3 @@
-// Updated: 2026-12-07 - Hairline outline on guide images so they separate from the page.
 import { Metadata } from "next";
 import { BMICalculator } from "./components/BMICalculator";
 import { Calculator, Shield, Clock } from "lucide-react";
@@ -46,7 +45,7 @@ const MdxImage = (props: any) => {
       <Image
         {...props}
         fill
-        className="object-cover rounded-xl outline outline-1 -outline-offset-1 outline-black/10"
+        className="object-cover rounded-xl"
         alt={props.alt || "Billede fra BMI-beregner guide"}
       />
     </div>
@@ -127,7 +126,7 @@ export default async function BMICalculatorPage() {
               src="/images/vaerktoejer/bmi-beregner.png"
               alt="BMI-beregner illustration med vægt og målebånd"
               fill
-              className="object-cover rounded-xl outline outline-1 -outline-offset-1 outline-black/10"
+              className="object-cover rounded-xl"
               priority
             />
           </div>

@@ -1,5 +1,5 @@
 // ClinicListingCard - Displays a single clinic in search/listing results.
-// Updated: 2026-12-07 - Map highlight eases as a shadow, premium cards are not permanently scaled, names wrap on spaces.
+// Updated: 2026-12-07 - Map highlight eases as a shadow, and premium cards are not permanently scaled.
 
 "use client";
 
@@ -209,7 +209,7 @@ const ClinicListingCard: React.FC<Props> = ({
             {isPremium && (
               <p className="text-gray-600 text-sm mb-1">Sponsoreret</p>
             )}
-            <h3 className="mb-2 break-words text-pretty text-xl font-semibold leading-snug text-gray-900">
+            <h3 className="mb-2 text-xl font-semibold leading-snug text-gray-900 [overflow-wrap:anywhere]">
               <Link
                 href={`/klinik/${klinikNavnSlug}`}
                 className="text-inherit hover:opacity-90 transition-opacity duration-200"
@@ -260,7 +260,7 @@ const ClinicListingCard: React.FC<Props> = ({
             >
               <StarIcon className="size-5 mr-2 flex-shrink-0 text-amber-500" />
               <div className="flex items-center">
-                <span className="mr-2 font-semibold tabular-nums text-gray-700">
+                <span className="text-gray-700 mr-2 font-semibold">
                   {avgRating && avgRating > 0 ? avgRating.toFixed(1) : "-"}
                 </span>
                 <span className="text-gray-500">
@@ -280,7 +280,7 @@ const ClinicListingCard: React.FC<Props> = ({
                 {distance !== undefined && (
                   <>
                     <span className="mx-2">•</span>
-                    <span className="tabular-nums">{distance.toFixed(1)} km væk</span>
+                    {distance.toFixed(1)} km væk
                   </>
                 )}
               </div>

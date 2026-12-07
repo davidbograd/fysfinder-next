@@ -1,4 +1,4 @@
-// Updated: 2026-12-07 - Balance the FAQ heading and the question labels.
+// Updated: 2026-03-17 - Converted FAQ section to a two-column homepage layout with left intro and right accordion list
 import React from "react";
 import {
   Accordion,
@@ -196,7 +196,7 @@ export function FAQ() {
     <section className="mb-12">
       <div className="grid gap-10 lg:grid-cols-[minmax(260px,420px)_1fr] lg:gap-24">
         <div className="lg:sticky lg:top-24 self-start">
-          <h2 className="text-balance text-[40px] font-semibold leading-tight text-[#1f2b28]">
+          <h2 className="text-[40px] leading-tight font-semibold text-[#1f2b28]">
             Spørgsmål og svar om fysioterapi
           </h2>
         </div>
@@ -204,7 +204,7 @@ export function FAQ() {
         <Accordion type="single" collapsible className="w-full">
           {faqItems.map((item, index) => (
             <AccordionItem key={index} value={`item-${index}`}>
-              <AccordionTrigger className="text-balance text-left text-[24px] font-medium leading-snug">
+              <AccordionTrigger className="text-left text-[24px] leading-snug font-medium">
                 {item.question}
               </AccordionTrigger>
               <AccordionContent className="text-left">

@@ -1,4 +1,4 @@
-// Updated: 2026-12-07 - Exercise cards ease their shadow, outline the photo, and balance the title.
+// Updated: 2026-12-07 - Exercise cards ease their shadow only for a fine pointer.
 import Image from "next/image";
 import Link from "next/link";
 import { Dumbbell } from "lucide-react";
@@ -50,7 +50,7 @@ export const ExerciseGridCard = ({
             src={previewImage}
             alt={previewImageAlt ?? title}
             fill
-            className="object-cover outline outline-1 -outline-offset-1 outline-black/10"
+            className="object-cover"
             sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
           />
         ) : (
@@ -68,8 +68,8 @@ export const ExerciseGridCard = ({
           bodyParts.length === 0 && !equipment ? "pb-4" : ""
         }`}
       >
-        <h3 className="text-balance text-base font-bold text-gray-900 sm:text-lg">{title}</h3>
-        <p className="line-clamp-3 min-h-0 flex-1 text-pretty text-sm leading-relaxed text-gray-600">
+        <h3 className="text-base font-bold text-gray-900 sm:text-lg">{title}</h3>
+        <p className="line-clamp-3 min-h-0 flex-1 text-sm leading-relaxed text-gray-600">
           {description}
         </p>
       </div>

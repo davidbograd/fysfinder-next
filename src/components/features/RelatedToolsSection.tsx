@@ -1,4 +1,4 @@
-// Updated: 2026-12-07 - Related tool cards ease their shadow, outline the photo, and balance the title.
+// Updated: 2026-12-07 - Related tool cards ease their shadow only for a fine pointer.
 import Link from "next/link";
 import Image from "next/image";
 import { getRelatedTools, type ToolSlug } from "@/lib/tools/registry";
@@ -19,8 +19,8 @@ const RelatedToolsSection = ({
   return (
     <div className="mt-16 pt-8 border-t border-gray-200">
       <div className="mb-8">
-        <h2 className="mb-4 text-balance text-2xl font-semibold">{title}</h2>
-        <p className="text-pretty text-gray-600">{description}</p>
+        <h2 className="text-2xl font-semibold mb-4">{title}</h2>
+        <p className="text-gray-600">{description}</p>
       </div>
       
       <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -32,14 +32,14 @@ const RelatedToolsSection = ({
                   src={tool.imageUrl}
                   alt={tool.imageAlt}
                   fill
-                  className="object-cover outline outline-1 -outline-offset-1 outline-black/10"
+                  className="object-cover"
                 />
               </div>
-              <div className="flex flex-1 flex-col p-4">
-                <h4 className="mb-2 text-balance text-lg font-semibold text-gray-900 transition-colors group-hover:text-logo-blue">
+              <div className="p-4 flex-1 flex flex-col">
+                <h4 className="text-lg font-semibold mb-2 text-gray-900 group-hover:text-logo-blue transition-colors">
                   {tool.title}
                 </h4>
-                <p className="flex-1 text-pretty text-sm text-gray-600">{tool.description}</p>
+                <p className="text-sm text-gray-600 flex-1">{tool.description}</p>
               </div>
             </div>
           </Link>

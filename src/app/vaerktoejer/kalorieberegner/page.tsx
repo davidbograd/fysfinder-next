@@ -1,4 +1,4 @@
-// Updated: 2026-12-07 - Hairline outline on guide images. MDX SEO still uses the shared prose table.
+// Kalorieberegner tool page; MDX SEO uses shared MdxProseTable (scroll + fade) and prose header wrap.
 import { Metadata } from "next";
 import { CalorieCalculator } from "./components/CalorieCalculator";
 import { Calculator, Shield, Clock } from "lucide-react";
@@ -46,7 +46,7 @@ const MdxImage = (props: any) => {
       <Image
         {...props}
         fill
-        className="object-cover rounded-xl outline outline-1 -outline-offset-1 outline-black/10"
+        className="object-cover rounded-xl"
         alt={props.alt || "Billede fra kalorieberegner guide"}
       />
     </div>
@@ -125,7 +125,7 @@ export default async function CalorieCalculatorPage() {
               src="/images/vaerktoejer/kalorieberegner.png"
               alt="Sunde fødevarer og målebånd der illustrerer kalorieopmåling og sund kost"
               fill
-              className="object-cover rounded-xl outline outline-1 -outline-offset-1 outline-black/10"
+              className="object-cover rounded-xl"
               priority
             />
           </div>

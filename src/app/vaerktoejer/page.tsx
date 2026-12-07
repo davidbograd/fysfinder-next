@@ -1,4 +1,4 @@
-// Updated: 2026-12-07 - Balance tool headings, outline card photos, and deepen the shadow only for a fine pointer.
+// Updated: 2026-12-07 - Tool cards deepen their shadow only for a fine pointer.
 import { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
@@ -19,14 +19,14 @@ function ToolCard({ tool }: { tool: Tool }) {
             src={tool.imageUrl}
             alt={tool.imageAlt}
             fill
-            className="object-cover outline outline-1 -outline-offset-1 outline-black/10"
+            className="object-cover"
           />
         </div>
         <div className="p-6">
-          <h2 className="mb-2 text-balance text-xl font-semibold text-gray-900 group-hover:text-logo-blue">
+          <h2 className="text-xl font-semibold mb-2 text-gray-900 group-hover:text-logo-blue">
             {tool.title}
           </h2>
-          <p className="text-pretty text-gray-600">{tool.description}</p>
+          <p className="text-gray-600">{tool.description}</p>
         </div>
       </div>
     </Link>
@@ -54,10 +54,10 @@ export default function ToolsPage() {
       />
       <div className="max-w-7xl mx-auto">
         <div className="mb-12">
-          <h1 className="mb-4 text-balance text-3xl font-bold md:text-4xl">
+          <h1 className="md:text-4xl text-3xl font-bold mb-4">
             Gratis værktøjer og beregnere til bedre træning, kost og sundhed
           </h1>
-          <p className="text-pretty text-xl text-gray-600">
+          <p className="text-xl text-gray-600">
             Her finder du gratis værktøjer og beregnere til at forbedre din
             træning, kost og sundhed.
           </p>
@@ -70,9 +70,9 @@ export default function ToolsPage() {
 
             return (
               <div key={type}>
-                <h2 className="mb-4 text-balance text-2xl font-semibold">{type}</h2>
+                <h2 className="text-2xl font-semibold mb-4">{type}</h2>
                 {type === "Kost & ernæring værktøjer" && (
-                  <p className="text-pretty text-gray-600 mb-6">
+                  <p className="text-gray-600 mb-6">
                     Få kontrol over din kost og ernæring med vores brugervenlige
                     værktøjer og beregnere. Beregn dine kalorier, lav kostplaner,
                     planlæg dine sunde måltider og find den rette balance til at
@@ -80,7 +80,7 @@ export default function ToolsPage() {
                   </p>
                 )}
                 {type === "Sundhed & velvære værktøjer" && (
-                  <p className="text-pretty text-gray-600 mb-6">
+                  <p className="text-gray-600 mb-6">
                     Opnå et sundere liv med vores værktøjer, der støtter dig med
                     dit generelle velvære. Fra holdningsanalyse til
                     livsstilsændringer, guider værktøjerne dig med at nå dit
@@ -89,7 +89,7 @@ export default function ToolsPage() {
                 )}
                 {type === "Forstå din MR og DEXA scanning" && (
                   <div className="mb-6">
-                    <p className="text-pretty text-gray-600">
+                    <p className="text-gray-600">
                       Medicinske scanningsresultater kan være svære at forstå. Få
                       dine MR- og DEXA-scanninger forklaret i letforståeligt
                       dansk, og forstå din sundhedstilstand bedre.
@@ -97,14 +97,14 @@ export default function ToolsPage() {
                   </div>
                 )}
                 {type === "Træning & bevægelse værktøjer" && (
-                  <p className="text-pretty text-gray-600 mb-6">
+                  <p className="text-gray-600 mb-6">
                     Optimer din træning og bevægelse med vores værktøjer, der hjælper
                     dig med at blive stærkere og mere fleksibel. Uanset om du er
                     nybegynder eller erfaren.
                   </p>
                 )}
                 {type === "Graviditet & fertilitet værktøjer" && (
-                  <p className="text-pretty text-gray-600 mb-6">
+                  <p className="text-gray-600 mb-6">
                     Prøver du at blive gravid, eller er du allerede gravid? Find
                     dine frugtbare dage, beregn din terminsdato og følg med i,
                     hvilken graviditetsuge du er i.
