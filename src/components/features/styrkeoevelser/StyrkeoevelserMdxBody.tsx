@@ -1,14 +1,22 @@
+// Strength-training MDX. Markdown tables use the same prose table styling as
+// the tool and SEO pages (logo-blue header, borders, padding). Heading ids come
+// from rehypeDanishSlug. `flushFirstBlock` removes the opening top margin so
+// the first heading can sit level with the desktop table of contents.
 import Image from "next/image";
 import { MDXRemote } from "next-mdx-remote/rsc";
 import { MdxProseTable } from "@/components/mdx/MdxProseTable";
 import remarkGfm from "remark-gfm";
 import rehypeDanishSlug from "@/lib/mdx/rehype-danish-slug";
+import { styrkeoevelserMdxProseClassName } from "@/components/features/styrkeoevelser/styrkeoevelser-mdx-prose";
+import { cn } from "@/lib/utils";
 import { loadLinkConfig } from "lib/internal-linking/config";
 import rehypeInternalLinks from "lib/internal-linking/rehype-internal-links";
 
 type StyrkeoevelserMdxBodyProps = {
   source: string;
   currentPagePath: string;
+  /** Drop the first block's top margin (used beside the desktop TOC). */
+  flushFirstBlock?: boolean;
 };
 
 const getImageDimension = (value: unknown): number | undefined => {
@@ -27,18 +35,22 @@ const getImageDimension = (value: unknown): number | undefined => {
 export function StyrkeoevelserMdxBody({
   source,
   currentPagePath,
+  flushFirstBlock = false,
 }: StyrkeoevelserMdxBodyProps) {
   const linkConfig = loadLinkConfig();
 
   return (
-    <div className="prose prose-lg max-w-none text-gray-800">
+    <div className={styrkeoevelserMdxProseClassName(flushFirstBlock)}>
       <MDXRemote
         source={source}
         components={{
           h2: (props) => (
             <h2
               {...props}
-              className="text-2xl font-semibold mb-4 mt-12 text-gray-800 border-b-2 border-gray-200 pb-2"
+              className={cn(
+                "mb-4 mt-12 border-b-2 border-gray-200 pb-2 text-2xl font-semibold text-gray-800",
+                flushFirstBlock && "first:mt-0"
+              )}
             />
           ),
           h3: (props) => (

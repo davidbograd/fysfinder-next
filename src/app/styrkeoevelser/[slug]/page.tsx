@@ -1,8 +1,10 @@
+// Body-part and exercise pages. The grid heading is «Træningsøvelser til
+// {kropsdel}». The SEO article fills the page width, lines up with the
+// desktop table of contents, and renders markdown tables with the shared style.
 import { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { TableOfContents } from "@/components/features/blog-og-ordbog/TableOfContents";
 import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
 import { ExerciseCardsForBodyPart } from "@/components/features/styrkeoevelser/ExerciseCardsForBodyPart";
 import { ExerciseHowToSteps } from "@/components/features/styrkeoevelser/ExerciseHowToSteps";
@@ -16,7 +18,7 @@ import {
   StyrkeoevelserBodyPartStructuredData,
   StyrkeoevelserExerciseStructuredData,
 } from "@/components/features/styrkeoevelser/StyrkeoevelserStructuredData";
-import { StyrkeoevelserMdxBody } from "@/components/features/styrkeoevelser/StyrkeoevelserMdxBody";
+import { StyrkeoevelserSeoSection } from "@/components/features/styrkeoevelser/StyrkeoevelserSeoSection";
 import { RelatedContentSection } from "@/components/features/blog-og-ordbog/RelatedContentSection";
 import { resolveRelatedLinks } from "@/lib/related-content";
 import {
@@ -232,15 +234,15 @@ export default async function StyrkeoevelserSlugPage({
         </section>
 
         {/* 3. SEO text with table of contents */}
-        <div className="mt-16 flex flex-col lg:flex-row lg:gap-8">
-          <TableOfContents headings={headings} />
-          <div className="flex-1 max-w-2xl">
-            <StyrkeoevelserMdxBody source={rest} currentPagePath={currentPath} />
-            <RelatedContentSection
-              links={resolveRelatedLinks(bp.related, currentPath)}
-            />
-          </div>
-        </div>
+        <StyrkeoevelserSeoSection
+          headings={headings}
+          source={rest}
+          currentPagePath={currentPath}
+        >
+          <RelatedContentSection
+            links={resolveRelatedLinks(bp.related, currentPath)}
+          />
+        </StyrkeoevelserSeoSection>
       </div>
     );
   }
@@ -339,12 +341,11 @@ export default async function StyrkeoevelserSlugPage({
         <RelatedExercises exercises={related} />
 
         {/* 4. SEO text with table of contents */}
-        <div className="mt-16 flex flex-col lg:flex-row lg:gap-8">
-          <TableOfContents headings={headings} />
-          <div className="flex-1 max-w-2xl">
-            <StyrkeoevelserMdxBody source={rest} currentPagePath={currentPath} />
-          </div>
-        </div>
+        <StyrkeoevelserSeoSection
+          headings={headings}
+          source={rest}
+          currentPagePath={currentPath}
+        />
 
         <div className="mt-10">
           <Link
