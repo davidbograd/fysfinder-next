@@ -1,3 +1,4 @@
+// RM calculator page. FAQ in the SEO markdown renders through the shared FAQ section.
 import { Metadata } from "next";
 import Image from "next/image";
 import { RmBeregner } from "./components/RmBeregner";
@@ -6,7 +7,7 @@ import WebAppStructuredData from "@/components/seo/VaerktoejerStructuredData";
 import RelatedToolsSection from "@/components/features/RelatedToolsSection";
 import { TableOfContents } from "@/components/features/blog-og-ordbog/TableOfContents";
 import { getPageContent } from "@/lib/pageContent";
-import { MDXRemote } from "next-mdx-remote/rsc";
+import { MdxWithFaq } from "@/components/features/faq/MdxWithFaq";
 import { buildToolPageMdxOptions } from "@/lib/mdx/build-tool-page-mdx-options";
 import { extractTableOfContents } from "@/lib/utils";
 import { MdxProseTable } from "@/components/mdx/MdxProseTable";
@@ -138,7 +139,7 @@ export default async function RmBeregnerPage() {
                  [&>*:first-child]:mt-0
                  [&>*:last-child]:mb-0`}
               >
-                <MDXRemote
+                <MdxWithFaq
                   source={pageContent}
                   components={mdxComponents}
                   options={buildToolPageMdxOptions(currentPagePath)}

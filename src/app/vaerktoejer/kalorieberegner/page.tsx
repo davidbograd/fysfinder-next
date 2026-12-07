@@ -1,4 +1,5 @@
 // Kalorieberegner tool page; MDX SEO uses shared MdxProseTable (scroll + fade) and prose header wrap.
+// Updated: 2026-12-07 - FAQ blocks render through the shared FAQ section.
 import { Metadata } from "next";
 import { CalorieCalculator } from "./components/CalorieCalculator";
 import { Calculator, Shield, Clock } from "lucide-react";
@@ -6,7 +7,7 @@ import Image from "next/image";
 import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
 import WebAppStructuredData from "@/components/seo/VaerktoejerStructuredData";
 import { getPageContent } from "@/lib/pageContent";
-import { MDXRemote } from "next-mdx-remote/rsc";
+import { MdxWithFaq } from "@/components/features/faq/MdxWithFaq";
 import { buildToolPageMdxOptions } from "@/lib/mdx/build-tool-page-mdx-options";
 import RelatedToolsSection from "@/components/features/RelatedToolsSection";
 import { TableOfContents } from "@/components/features/blog-og-ordbog/TableOfContents";
@@ -148,7 +149,7 @@ export default async function CalorieCalculatorPage() {
                  [&>*:first-child]:mt-0
                  [&>*:last-child]:mb-0`}
           >
-            <MDXRemote
+            <MdxWithFaq
               source={pageContent}
               components={mdxComponents}
               options={buildToolPageMdxOptions(currentPagePath)}

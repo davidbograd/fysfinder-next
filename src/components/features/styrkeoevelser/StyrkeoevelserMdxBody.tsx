@@ -1,5 +1,6 @@
+// Exercise and hub markdown. FAQ blocks render through the shared FAQ section.
 import Image from "next/image";
-import { MDXRemote } from "next-mdx-remote/rsc";
+import { MdxWithFaq } from "@/components/features/faq/MdxWithFaq";
 import { MdxProseTable } from "@/components/mdx/MdxProseTable";
 import remarkGfm from "remark-gfm";
 import rehypeDanishSlug from "@/lib/mdx/rehype-danish-slug";
@@ -32,7 +33,7 @@ export function StyrkeoevelserMdxBody({
 
   return (
     <div className="prose prose-lg max-w-none text-gray-800">
-      <MDXRemote
+      <MdxWithFaq
         source={source}
         components={{
           h2: (props) => (
