@@ -39,6 +39,10 @@ const selfHostedMimeType = (videoUrl: string): string | undefined => {
  * Deliberately headingless: it renders inside the "Sådan gør du" section and
  * shares that heading, so the footage reads as part of the instructions. The
  * `<video>` carries `title`, which is what names it for assistive tech.
+ *
+ * Self-hosted clips are 1280×720. The frame is reserved at that 16:9 ratio
+ * before metadata arrives, so the how-to section does not jump when the
+ * file loads.
  */
 export const ExerciseVideoSection = ({
   videoUrl,
@@ -57,9 +61,11 @@ export const ExerciseVideoSection = ({
   return (
     <figure className={cn("m-0", className)}>
       {mimeType ? (
-        <div className="overflow-hidden rounded-2xl bg-gray-900 shadow-sm">
+        <div className="aspect-video w-full overflow-hidden rounded-2xl bg-gray-900 shadow-sm">
           <video
-            className="h-auto w-full"
+            className="h-full w-full"
+            width={1280}
+            height={720}
             controls
             loop
             muted

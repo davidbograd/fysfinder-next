@@ -4,6 +4,17 @@ import { ExerciseVideoSection } from "@/components/features/styrkeoevelser/Exerc
 const MP4_URL = "https://cdn.example.com/exercise-videos/squat.mp4";
 
 describe("ExerciseVideoSection", () => {
+  it("reserves a 16:9 frame before the file has loaded", () => {
+    const { container } = render(
+      <ExerciseVideoSection videoUrl={MP4_URL} title="Squat" />
+    );
+
+    const video = container.querySelector("video");
+    expect(video?.parentElement).toHaveClass("aspect-video");
+    expect(video).toHaveAttribute("width", "1280");
+    expect(video).toHaveAttribute("height", "720");
+  });
+
   it("plays self-hosted files in a native player instead of an iframe", () => {
     const { container } = render(
       <ExerciseVideoSection videoUrl={MP4_URL} title="Squat" />
