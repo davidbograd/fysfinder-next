@@ -1,4 +1,5 @@
 // This script is used to revalidate the pages in the production environment.
+// Concrete paths are also submitted to IndexNow. Wildcard paths only refresh the cache.
 // To run it use the terminal command: node scripts/revalidate.js
 
 import { config } from 'dotenv';

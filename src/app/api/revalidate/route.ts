@@ -1,5 +1,9 @@
+// On-demand cache revalidation for public pages.
+// Updated: concrete public paths are also submitted to IndexNow.
+
 import { revalidatePath } from "next/cache";
 import { NextRequest, NextResponse } from "next/server";
+import { submitIndexNowUrls } from "@/lib/indexnow";
 
 export async function GET(request: NextRequest) {
   // Basic security check - you should replace this with your actual secret
@@ -19,9 +23,23 @@ export async function GET(request: NextRequest) {
       revalidatePath(path);
     }
 
+    let indexNowSubmitted = false;
+    let indexNowUrlCount = 0;
+    try {
+      const indexNow = await submitIndexNowUrls([path]);
+      indexNowSubmitted = indexNow.submitted;
+      indexNowUrlCount = indexNow.urlCount;
+    } catch (indexNowError) {
+      console.error("IndexNow submission failed:", indexNowError);
+    }
+
     return NextResponse.json({
       revalidated: true,
       path,
+      indexNow: {
+        submitted: indexNowSubmitted,
+        urlCount: indexNowUrlCount,
+      },
       now: Date.now(),
     });
   } catch (error) {
