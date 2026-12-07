@@ -1,4 +1,5 @@
 "use client";
+// Updated: 2026-12-07 - The selected method dot fades in from 0.95 instead of growing from nothing.
 
 import { useId } from "react";
 import { Gauge, Target } from "lucide-react";
@@ -92,8 +93,8 @@ export function ToolMethodSelector<TValue extends string>({
                 >
                   <span
                     className={cn(
-                      "h-2.5 w-2.5 rounded-full bg-gray-800 transition-transform motion-reduce:transition-none",
-                      isSelected ? "scale-100" : "scale-0"
+                      "h-2.5 w-2.5 rounded-full bg-gray-800 transition-[transform,opacity] duration-[160ms] ease-[var(--ease-out)] motion-reduce:transition-none",
+                      isSelected ? "scale-100 opacity-100" : "scale-95 opacity-0"
                     )}
                   />
                 </span>

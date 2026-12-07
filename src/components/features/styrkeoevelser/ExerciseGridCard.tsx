@@ -1,3 +1,4 @@
+// Updated: 2026-12-07 - Exercise cards ease their shadow only for a fine pointer.
 import Image from "next/image";
 import Link from "next/link";
 import { Dumbbell } from "lucide-react";
@@ -36,7 +37,7 @@ export const ExerciseGridCard = ({
   const exerciseHref = `${STYRKEOEVELSER_PATH}/${slug}`;
 
   return (
-    <article className="group relative flex h-full flex-col overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm transition-shadow group-hover:shadow-md">
+    <article className="group relative flex h-full flex-col overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm transition-shadow duration-150 ease-[var(--ease-out)] motion-reduce:transition-none [@media(hover:hover)_and_(pointer:fine)]:hover:shadow-md">
       <Link
         href={exerciseHref}
         className="absolute inset-0 z-[1] rounded-xl focus:outline-none focus-visible:ring-2 focus-visible:ring-logo-blue focus-visible:ring-offset-2"
@@ -49,7 +50,7 @@ export const ExerciseGridCard = ({
             src={previewImage}
             alt={previewImageAlt ?? title}
             fill
-            className="object-cover transition-transform duration-200 group-hover:scale-[1.02]"
+            className="object-cover"
             sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
           />
         ) : (

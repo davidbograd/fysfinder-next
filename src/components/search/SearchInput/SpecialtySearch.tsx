@@ -1,4 +1,4 @@
-// Updated: 2026-12-07 - Empty specialty dropdown is A–Å (Danish locale); typed queries keep match ranking.
+// Updated: 2026-12-07 - Empty specialty dropdown is A–Å (Danish locale); typed queries keep match ranking. Suggestion spinner uses the brand green.
 "use client";
 
 import { useState, useEffect, useRef } from "react";
@@ -341,7 +341,7 @@ export const SpecialtySearch: React.FC<SpecialtySearchProps> = ({
 
         {isLoading && (
           <div className="absolute right-3 top-1/2 transform -translate-y-1/2">
-            <div className="animate-spin rounded-full h-4 w-4 border-b-2 border-blue-500"></div>
+            <div className="h-4 w-4 animate-spin rounded-full border-b-2 border-[#0b5b43]"></div>
           </div>
         )}
 

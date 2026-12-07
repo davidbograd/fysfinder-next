@@ -1,4 +1,4 @@
-/* Updated: 2026-09-06 - Keep Leaflet CSS on find-map pages only. */
+/* Updated: 2026-12-07 - Shared ease-out token. Hero portraits keep their entrance and sway. */
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -34,6 +34,7 @@
     --ring: 163 78% 20%;
 
     --radius: 0.75rem;
+    --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   }
 
   .dark {

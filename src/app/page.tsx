@@ -1,5 +1,5 @@
 // Homepage component with graceful error handling
-// Updated: 2026-09-06 - Keep hero and Spar tid images unoptimized; slim JSON-LD.
+// Updated: 2026-12-07 - Specialty cards deepen their shadow only for a fine pointer.
 
 import React from "react";
 import { Metadata } from "next";
@@ -255,7 +255,7 @@ function SpecialtyTeasers() {
           <Link
             key={specialty.href}
             href={specialty.href}
-            className="group rounded-lg border border-[#dfe3de] overflow-hidden bg-white transition-all duration-200 ease-in-out hover:shadow-md hover:-translate-y-1"
+            className="group overflow-hidden rounded-lg border border-[#dfe3de] bg-white shadow-sm transition-shadow duration-150 ease-[var(--ease-out)] motion-reduce:transition-none [@media(hover:hover)_and_(pointer:fine)]:hover:shadow-md"
           >
             <div className="relative aspect-[3/2] bg-[linear-gradient(130deg,#9ab3ac,#d7dfdb)]">
               {specialty.imageSrc && (
