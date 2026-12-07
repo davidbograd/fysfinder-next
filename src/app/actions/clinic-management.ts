@@ -1,5 +1,5 @@
 // Clinic management actions for owned clinics and admin overrides.
-// Updated: refresh map coordinates from the clinic address when owners edit adresse.
+// Updated: notify IndexNow after a public clinic page is saved.
 
 "use server";
 
@@ -7,6 +7,7 @@ import { createClient } from "@/app/utils/supabase/server";
 import { createClient as createServiceClient } from "@supabase/supabase-js";
 import { updateTag } from "next/cache";
 import { CACHE_TAGS } from "@/lib/cache-config";
+import { submitIndexNowUrls } from "@/lib/indexnow";
 import { isAdminEmail } from "@/lib/admin";
 import {
   canAccessTeamMembersFeature,
@@ -34,6 +35,25 @@ async function canManageClinic(
     .single();
 
   return !ownershipError && !!ownership;
+}
+
+async function refreshPublicClinicPage(
+  clinicId: string,
+  slug: string | null | undefined
+) {
+  try {
+    updateTag(CACHE_TAGS.clinic(clinicId));
+    if (slug) {
+      updateTag(CACHE_TAGS.clinicBySlug(slug));
+    }
+    updateTag(CACHE_TAGS.ALL_CLINICS);
+  } catch (revalidateError) {
+    console.error("Cache revalidation failed:", revalidateError);
+  }
+
+  if (!slug) return;
+
+  await submitIndexNowUrls([`/klinik/${slug}`]);
 }
 
 /**
@@ -402,17 +422,7 @@ export async function updateClinic(
     .eq("clinics_id", clinicId)
     .single();
 
-  // Revalidate cache tags (runs server-side, no token needed!)
-  try {
-    updateTag(CACHE_TAGS.clinic(clinicId));
-    if (clinicData?.klinikNavnSlug) {
-      updateTag(CACHE_TAGS.clinicBySlug(clinicData.klinikNavnSlug));
-    }
-    updateTag(CACHE_TAGS.ALL_CLINICS);
-  } catch (revalidateError) {
-    // Log but don't fail the operation
-    console.error("Cache revalidation failed:", revalidateError);
-  }
+  await refreshPublicClinicPage(clinicId, clinicData?.klinikNavnSlug);
 
   return { success: true };
 }
@@ -488,16 +498,7 @@ export async function updateClinicSpecialties(
     .eq("clinics_id", clinicId)
     .single();
 
-  // Immediately expire cache tags (read-your-own-writes)
-  try {
-    updateTag(CACHE_TAGS.clinic(clinicId));
-    if (clinicData?.klinikNavnSlug) {
-      updateTag(CACHE_TAGS.clinicBySlug(clinicData.klinikNavnSlug));
-    }
-    updateTag(CACHE_TAGS.ALL_CLINICS);
-  } catch (revalidateError) {
-    console.error("Cache revalidation failed:", revalidateError);
-  }
+  await refreshPublicClinicPage(clinicId, clinicData?.klinikNavnSlug);
 
   return { success: true };
 }
@@ -568,16 +569,7 @@ export async function updateClinicInsurances(
     .eq("clinics_id", clinicId)
     .single();
 
-  // Immediately expire cache tags (read-your-own-writes)
-  try {
-    updateTag(CACHE_TAGS.clinic(clinicId));
-    if (clinicData?.klinikNavnSlug) {
-      updateTag(CACHE_TAGS.clinicBySlug(clinicData.klinikNavnSlug));
-    }
-    updateTag(CACHE_TAGS.ALL_CLINICS);
-  } catch (revalidateError) {
-    console.error("Cache revalidation failed:", revalidateError);
-  }
+  await refreshPublicClinicPage(clinicId, clinicData?.klinikNavnSlug);
 
   return { success: true };
 }
@@ -737,16 +729,7 @@ export async function updateClinicTeamMembers(
     .eq("clinics_id", clinicId)
     .single();
 
-  // Immediately expire cache tags (read-your-own-writes)
-  try {
-    updateTag(CACHE_TAGS.clinic(clinicId));
-    if (clinicData?.klinikNavnSlug) {
-      updateTag(CACHE_TAGS.clinicBySlug(clinicData.klinikNavnSlug));
-    }
-    updateTag(CACHE_TAGS.ALL_CLINICS);
-  } catch (revalidateError) {
-    console.error("Cache revalidation failed:", revalidateError);
-  }
+  await refreshPublicClinicPage(clinicId, clinicData?.klinikNavnSlug);
 
   return { success: true };
 }

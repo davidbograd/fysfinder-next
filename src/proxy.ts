@@ -1,13 +1,25 @@
 // Next.js proxy: session refresh, dashboard protection, and auth-page redirects.
-// Updated: 2026-09-06 - Skip Supabase getUser on anonymous public HTML requests.
+// Updated: serve the IndexNow ownership key at /{INDEXNOW_KEY}.txt.
 
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
 import { createServerClient } from "@supabase/ssr";
 import { shouldRefreshAuthSession } from "@/lib/auth-proxy";
+import { indexNowKeyFileBody } from "@/lib/indexnow";
 
 export async function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
+  const indexNowKey = indexNowKeyFileBody(pathname);
+
+  if (indexNowKey) {
+    return new NextResponse(indexNowKey, {
+      status: 200,
+      headers: {
+        "Content-Type": "text/plain; charset=utf-8",
+        "Cache-Control": "public, max-age=3600",
+      },
+    });
+  }
 
   if (!shouldRefreshAuthSession(pathname, request.cookies.getAll())) {
     return NextResponse.next();
