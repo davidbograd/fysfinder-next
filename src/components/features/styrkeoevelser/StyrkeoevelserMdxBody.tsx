@@ -1,9 +1,10 @@
-// Strength-training MDX. Markdown tables use the same prose table styling as
-// the tool and SEO pages (logo-blue header, borders, padding). Heading ids come
-// from rehypeDanishSlug. `flushFirstBlock` removes the opening top margin so
-// the first heading can sit level with the desktop table of contents.
+// Strength-training MDX. FAQ blocks render through the shared FAQ section.
+// Markdown tables use the same prose table styling as the tool and SEO pages
+// (logo-blue header, borders, padding). Heading ids come from rehypeDanishSlug.
+// `flushFirstBlock` removes the opening top margin so the first heading can
+// sit level with the desktop table of contents.
 import Image from "next/image";
-import { MDXRemote } from "next-mdx-remote/rsc";
+import { MdxWithFaq } from "@/components/features/faq/MdxWithFaq";
 import { MdxProseTable } from "@/components/mdx/MdxProseTable";
 import remarkGfm from "remark-gfm";
 import rehypeDanishSlug from "@/lib/mdx/rehype-danish-slug";
@@ -41,7 +42,7 @@ export function StyrkeoevelserMdxBody({
 
   return (
     <div className={styrkeoevelserMdxProseClassName(flushFirstBlock)}>
-      <MDXRemote
+      <MdxWithFaq
         source={source}
         components={{
           h2: (props) => (

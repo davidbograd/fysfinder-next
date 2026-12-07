@@ -1,7 +1,7 @@
-// SeoContent component - Renders MDX content with internal linking and consistent prose styling
-// Updated: shared MdxProseTable (scroll + edge fade) and MDX_PROSE_TABLE_HEADER_WRAP for markdown tables.
+// SeoContent component - Renders MDX content with internal linking and consistent prose styling.
+// Updated: 2026-12-07 - FAQ blocks render through the shared FAQ section.
 
-import { MDXRemote } from "next-mdx-remote/rsc";
+import { MdxWithFaq } from "@/components/features/faq/MdxWithFaq";
 import remarkGfm from "remark-gfm";
 import { loadLinkConfig } from "lib/internal-linking/config";
 import rehypeInternalLinks from "lib/internal-linking/rehype-internal-links";
@@ -34,7 +34,7 @@ export function SeoContent({ source, currentPagePath }: SeoContentProps) {
         [&>*:first-child]:mt-0
         [&>*:last-child]:mb-0`}
     >
-      <MDXRemote
+      <MdxWithFaq
         source={source}
         components={{ table: MdxProseTable }}
         options={{

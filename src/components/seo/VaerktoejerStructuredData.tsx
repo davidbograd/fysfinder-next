@@ -1,3 +1,5 @@
+// Tool JSON-LD. FAQPage for BMI and the calorie calculator stays here because
+// those articles have no FAQ block. Other FAQ blocks come from FaqSection.
 import { ToolSlug } from "@/lib/tools/registry";
 import {
   resolvePublishedToolRating,
@@ -102,7 +104,9 @@ export default function VaerktoejerStructuredData({
 
   // HowTo schema removed - no steps needed
 
-  // FAQ schema for calculator tools
+  // FAQ schema for the calculators that do not have an "Ofte stillede spørgsmål"
+  // block in their markdown. Pages with that block emit FAQPage from FaqSection,
+  // so RM is intentionally not duplicated here.
   const getFAQSchema = () => {
     if (calculatorType === "bmi") {
       return {
@@ -178,61 +182,6 @@ export default function VaerktoejerStructuredData({
             acceptedAnswer: {
               "@type": "Answer",
               text: "Kalorieberegneren giver et godt estimat baseret på videnskabeligt anerkendte formler. Individuelle forskelle kan dog påvirke dit faktiske kaloriebehov.",
-            },
-          },
-        ],
-      };
-    } else if (calculatorType === "rm") {
-      return {
-        "@context": "https://schema.org",
-        "@type": "FAQPage",
-        mainEntity: [
-          {
-            "@type": "Question",
-            name: "Hvorfor er det en fordel at kende sin 1RM?",
-            acceptedAnswer: {
-              "@type": "Answer",
-              text: "At kende sin 1RM gør det nemmere at planlægge træning, vælge passende belastning og undgå både under- og overtræning. Det giver dig et objektivt udgangspunkt, så du kan strukturere progression og måle forbedringer over tid.",
-            },
-          },
-          {
-            "@type": "Question",
-            name: "Hvor ofte bør jeg opdatere min 1RM i træningen?",
-            acceptedAnswer: {
-              "@type": "Answer",
-              text: "For de fleste er det passende at opdatere sin 1RM hver 6.–10. uge. Hvis du er ny i styrketræning, kan du opleve hurtigere fremgang og derfor justere lidt oftere. Brug Fysfinders RM beregner, når du vil opdatere dit estimat.",
-            },
-          },
-          {
-            "@type": "Question",
-            name: "Er min 1RM den samme i alle øvelser?",
-            acceptedAnswer: {
-              "@type": "Answer",
-              text: "Nej. Din 1RM afhænger af øvelsens kompleksitet, muskelgruppernes størrelse og din teknik i øvelsen. Mange har fx en højere 1RM i dødløft end i squat eller bænkpres. Brug Fysfinders RM beregner til at beregne 1RM for hver enkelt øvelse.",
-            },
-          },
-          {
-            "@type": "Question",
-            name: "Hvor præcis er en beregnet 1RM sammenlignet med en testet 1RM?",
-            acceptedAnswer: {
-              "@type": "Answer",
-              text: "En beregnet 1RM ligger typisk meget tæt på den reelle værdi, især hvis du bruger et moderat antal gentagelser (3–8 reps). Variation kan dog opstå pga. teknik, dagsform, søvn og erfaring. Fysfinders RM beregner giver et stabilt estimat, du trygt kan planlægge efter.",
-            },
-          },
-          {
-            "@type": "Question",
-            name: "Kan jeg beregne min 1RM uden at løfte tungt?",
-            acceptedAnswer: {
-              "@type": "Answer",
-              text: "Ja. Det er netop fordelen ved en RM beregner. Du kan bruge en vægt, du kan løfte flere gange (fx 5–10 reps), og lade Fysfinders RM beregner omregne det til et sikkert 1RM-estimat.",
-            },
-          },
-          {
-            "@type": "Question",
-            name: "Er 1RM kun relevant for styrkeløftere?",
-            acceptedAnswer: {
-              "@type": "Answer",
-              text: "Nej. Alle der styrketræner kan have gavn af at kende deres 1RM, uanset om målet er muskelopbygning, vægttab, sportspræstation, genoptræning eller skadesforebyggelse. Det giver bedre træningskontrol og et tydeligt mål for udvikling.",
             },
           },
         ],

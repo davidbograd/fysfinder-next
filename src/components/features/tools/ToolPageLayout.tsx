@@ -1,7 +1,9 @@
+// Shared calculator page layout. SEO markdown renders through MdxWithFaq so an
+// "Ofte stillede spørgsmål" block becomes the shared FAQ section.
 import { ReactNode } from "react";
 import Image from "next/image";
 import { notFound } from "next/navigation";
-import { MDXRemote } from "next-mdx-remote/rsc";
+import { MdxWithFaq } from "@/components/features/faq/MdxWithFaq";
 import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
 import RelatedToolsSection from "@/components/features/RelatedToolsSection";
 import { TableOfContents } from "@/components/features/blog-og-ordbog/TableOfContents";
@@ -173,7 +175,7 @@ export async function ToolPageLayout({
 
               {hasSeoContent && (
                 <div className={PROSE_CLASSES}>
-                  <MDXRemote
+                  <MdxWithFaq
                     source={pageContent}
                     components={buildMdxComponents(`Billede fra ${tool.title}`)}
                     options={buildToolPageMdxOptions(`/vaerktoejer/${slug}`)}
