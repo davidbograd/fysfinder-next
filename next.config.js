@@ -1,5 +1,5 @@
-// Next config, including one-time clinic duplicate slug redirects.
-// Updated: spreads clinic-duplicate-redirects.js after the existing content redirects.
+// Next config. Content redirects live here, then clinic-duplicate-redirects.js
+// is spread in after them. The Physitrack test exercise redirects to squat.
 
 import clinicDuplicateRedirects from "./clinic-duplicate-redirects.js";
 
@@ -26,6 +26,12 @@ const nextConfig = {
   },
   redirects: async () => {
     return [
+      // The Physitrack test page was a hidden preview. The real squat page replaced it.
+      {
+        source: '/styrkeoevelser/squat-physitrack-test',
+        destination: '/styrkeoevelser/squat',
+        permanent: true,
+      },
       // STarT Back screening tool was deprecated and removed.
       {
         source: '/start-back-screening-tool',

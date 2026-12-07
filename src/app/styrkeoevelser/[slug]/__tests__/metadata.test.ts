@@ -23,17 +23,6 @@ describe("styrkeoevelser exercise metadata", () => {
     );
   });
 
-  it("keeps unlisted exercises out of the index while leaving them reachable", async () => {
-    const metadata = await generateMetadata({
-      params: Promise.resolve({ slug: "squat-physitrack-test" }),
-    });
-
-    expect(metadata.robots).toMatchObject({ index: false, follow: false });
-    expect(metadata.alternates?.canonical).toBe(
-      "https://www.fysfinder.dk/styrkeoevelser/squat-physitrack-test"
-    );
-  });
-
   it("leaves normal exercises indexable", async () => {
     const metadata = await generateMetadata({
       params: Promise.resolve({ slug: "squat" }),
