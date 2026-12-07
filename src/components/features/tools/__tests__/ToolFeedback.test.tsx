@@ -142,6 +142,44 @@ describe("ToolFeedback", () => {
     expect(screen.getByText("Hjalp MR-oversætteren dig?")).toBeInTheDocument();
   });
 
+  it("pins the prompt to the screen on a phone, above the cookie banner", () => {
+    window.matchMedia = jest.fn().mockImplementation((query: string) => ({
+      matches: query === "(max-width: 1023px)",
+      media: query,
+      addEventListener: jest.fn(),
+      removeEventListener: jest.fn(),
+    }));
+
+    const banner = document.createElement("div");
+    banner.className = "cookie-consent-banner";
+    banner.getBoundingClientRect = () =>
+      ({
+        top: 700,
+        bottom: 844,
+        left: 0,
+        right: 390,
+        width: 390,
+        height: 144,
+        x: 0,
+        y: 700,
+        toJSON: () => ({}),
+      }) as DOMRect;
+    document.body.appendChild(banner);
+    Object.defineProperty(window, "innerHeight", { configurable: true, value: 844 });
+
+    const { unmount } = render(<ToolFeedback toolSlug="makroberegner" />);
+    notifyToolCompleted("makroberegner");
+    advancePastReveal();
+
+    const prompt = screen.getByRole("region", { name: "Vurder værktøjet" });
+    expect(prompt).toHaveClass("fixed");
+    expect(prompt).toHaveStyle({ bottom: "156px" });
+
+    unmount();
+    banner.remove();
+    Reflect.deleteProperty(window, "matchMedia");
+  });
+
   it("names the tool in the question", () => {
     render(<ToolFeedback toolSlug="bmi-beregner" />);
 

@@ -1,3 +1,5 @@
+// On a phone the prompt is a fixed sheet, so it stays on screen after a result.
+// On a wide screen it stays in the page, under the calculator.
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
@@ -32,6 +34,72 @@ interface ToolFeedbackProps {
 const REVEAL_DELAY_MS = { completion: 1500, mount: 600 } as const;
 const STAR_VALUES = Array.from({ length: BEST_RATING }, (_, index) => index + 1);
 const EASE = "cubic-bezier(0.2, 0, 0, 1)";
+const NARROW_VIEWPORT_QUERY = "(max-width: 1023px)";
+const COOKIE_BANNER_SELECTOR = ".cookie-consent-banner";
+const SHEET_BOTTOM_CLEAR = "calc(1rem + env(safe-area-inset-bottom, 0px))";
+
+function useNarrowViewport(): boolean {
+  const [isNarrow, setIsNarrow] = useState(false);
+
+  useEffect(() => {
+    if (typeof window.matchMedia !== "function") return;
+    const media = window.matchMedia(NARROW_VIEWPORT_QUERY);
+    const update = () => setIsNarrow(media.matches);
+    update();
+    media.addEventListener("change", update);
+    return () => media.removeEventListener("change", update);
+  }, []);
+
+  return isNarrow;
+}
+
+function readSheetBottom(): string {
+  const banner = document.querySelector(COOKIE_BANNER_SELECTOR);
+  if (!banner) return SHEET_BOTTOM_CLEAR;
+
+  const top = banner.getBoundingClientRect().top;
+  if (top >= window.innerHeight - 8) return SHEET_BOTTOM_CLEAR;
+
+  return `${Math.round(window.innerHeight - top + 12)}px`;
+}
+
+function useSheetBottom(active: boolean): string {
+  const [bottom, setBottom] = useState(SHEET_BOTTOM_CLEAR);
+
+  useEffect(() => {
+    if (!active) return;
+
+    let resizeObserver: ResizeObserver | undefined;
+
+    const update = () => {
+      const next = readSheetBottom();
+      setBottom((current) => (current === next ? current : next));
+
+      resizeObserver?.disconnect();
+      const banner = document.querySelector(COOKIE_BANNER_SELECTOR);
+      if (!banner || typeof ResizeObserver === "undefined") return;
+
+      resizeObserver = new ResizeObserver(() => {
+        const measured = readSheetBottom();
+        setBottom((current) => (current === measured ? current : measured));
+      });
+      resizeObserver.observe(banner);
+    };
+
+    update();
+    const mutation = new MutationObserver(update);
+    mutation.observe(document.body, { childList: true });
+    window.addEventListener("resize", update);
+
+    return () => {
+      mutation.disconnect();
+      resizeObserver?.disconnect();
+      window.removeEventListener("resize", update);
+    };
+  }, [active]);
+
+  return bottom;
+}
 
 function trackFeedbackEvent(toolSlug: ToolSlug, sentiment: "up" | "down") {
   if (typeof window === "undefined") return;
@@ -53,6 +121,8 @@ export function ToolFeedback({
   const [hoveredStar, setHoveredStar] = useState(0);
   const [feedbackText, setFeedbackText] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const isNarrow = useNarrowViewport();
+  const sheetBottom = useSheetBottom(isNarrow && isMounted);
 
   useEffect(() => {
     if (!shouldAskForFeedback(toolSlug)) return;
@@ -156,12 +226,17 @@ export function ToolFeedback({
       aria-label="Vurder værktøjet"
       className={cn(
         "rounded-2xl bg-brand-beige p-5 sm:p-6",
-        "shadow-[0_1px_2px_rgba(16,69,52,0.06),0_8px_24px_-12px_rgba(16,69,52,0.18)]",
+        isNarrow
+          ? "fixed inset-x-5 z-30 max-h-[50vh] overflow-y-auto shadow-[0_12px_40px_-16px_rgba(16,69,52,0.35)] sm:inset-x-6"
+          : "shadow-[0_1px_2px_rgba(16,69,52,0.06),0_8px_24px_-12px_rgba(16,69,52,0.18)]",
         "transition-[opacity,translate] duration-300 motion-reduce:transition-none",
         hasEntered ? "translate-y-0 opacity-100" : "translate-y-2 opacity-0",
         className
       )}
-      style={{ transitionTimingFunction: EASE }}
+      style={{
+        transitionTimingFunction: EASE,
+        ...(isNarrow ? { bottom: sheetBottom } : {}),
+      }}
     >
       {step === "done" ? (
         <p className="text-center text-sm font-medium text-gray-900 text-pretty">
@@ -179,7 +254,7 @@ export function ToolFeedback({
               type="button"
               onClick={handleDismiss}
               aria-label="Luk"
-              className="-m-2 shrink-0 rounded-full p-2 text-gray-400 transition-colors hover:text-gray-900 motion-reduce:transition-none"
+              className="-m-2 flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-gray-400 transition-colors hover:text-gray-900 motion-reduce:transition-none"
             >
               <X className="h-4 w-4" />
             </button>
