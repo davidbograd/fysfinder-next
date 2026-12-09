@@ -12,9 +12,10 @@ videoUrl: https://dbqnutjbrxydltkeftnv.supabase.co/storage/v1/object/public/exer
 videoName: "Deadlift – videodemonstration"
 videoAttributionLogo: physitrack
 videoAttribution: >-
-  Videoen tilhører Physitrack og er beskyttet af ophavsret. Den vises på
-  Fysfinder med tilladelse fra Physitrack og må ikke kopieres, downloades eller
-  distribueres videre.
+  Video © Physitrack, vist med tilladelse. Den må ikke kopieres eller deles.
+  Det er generel information og ikke klinisk rådgivning, og Physitrack påtager
+  sig intet ansvar. Kontakt en fysioterapeut, før du går i gang, især hvis du
+  har en skade eller en lidelse.
 ---
 Deadlift (på dansk også kaldet "dødløft") er en af de mest effektive helkropsøvelser, du kan lave. Øvelsen træner især bagsiden af kroppen – fra baglår og baller op gennem ryggen – og giver dig en stærkere, mere stabil krop, bedre holdning og mere kraft i hverdagen.
 

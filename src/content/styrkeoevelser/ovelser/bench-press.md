@@ -10,9 +10,10 @@ videoUrl: https://dbqnutjbrxydltkeftnv.supabase.co/storage/v1/object/public/exer
 videoName: "Bench Press – videodemonstration"
 videoAttributionLogo: physitrack
 videoAttribution: >-
-  Videoen tilhører Physitrack og er beskyttet af ophavsret. Den vises på
-  Fysfinder med tilladelse fra Physitrack og må ikke kopieres, downloades eller
-  distribueres videre.
+  Video © Physitrack, vist med tilladelse. Den må ikke kopieres eller deles.
+  Det er generel information og ikke klinisk rådgivning, og Physitrack påtager
+  sig intet ansvar. Kontakt en fysioterapeut, før du går i gang, især hvis du
+  har en skade eller en lidelse.
 ---
 Bench press (på dansk også kaldet "bænkpres") er en af de mest populære styrkeøvelser, og den træner primært overkroppen. Øvelsen aktiverer brystmusklerne, skuldrene og triceps og er kendt for at opbygge både styrke og muskelmasse i overkroppen.
 

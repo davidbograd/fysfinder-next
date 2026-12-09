@@ -11,9 +11,10 @@ videoUrl: https://dbqnutjbrxydltkeftnv.supabase.co/storage/v1/object/public/exer
 videoName: "Squat – videodemonstration"
 videoAttributionLogo: physitrack
 videoAttribution: >-
-  Videoen tilhører Physitrack og er beskyttet af ophavsret. Den vises på
-  Fysfinder med tilladelse fra Physitrack og må ikke kopieres, downloades eller
-  distribueres videre.
+  Video © Physitrack, vist med tilladelse. Den må ikke kopieres eller deles.
+  Det er generel information og ikke klinisk rådgivning, og Physitrack påtager
+  sig intet ansvar. Kontakt en fysioterapeut, før du går i gang, især hvis du
+  har en skade eller en lidelse.
 ---
 Squat (på dansk også kaldet "knæbøjning") er en af de mest grundlæggende og effektive styrkeøvelser, du kan lave. Øvelsen træner primært dine ben og balde, men aktiverer også core og ryg som stabilisatorer. Squat styrker dine underkroppens største muskler, forbedrer din mobilitet i hofter, knæ og ankler og giver dig et stærkere fundament i hverdagen – uanset om du skal rejse dig fra en stol, løfte tunge ting eller præstere i sport.
 
