@@ -1,10 +1,15 @@
+// Updated: 2026-12-09 - Admin notification is not sent while email confirmation is still pending.
+
 "use client";
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { createClient } from "@/app/utils/supabase/client";
-import { createUserProfile } from "@/app/actions/auth";
+import {
+  createUserProfile,
+  notifyCurrentUserVerifiedSignup,
+} from "@/app/actions/auth";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -142,12 +147,19 @@ export const SignUpForm = () => {
         console.warn("Profile creation error:", profileError);
       }
 
-      // Check if we have a session (no session when email confirmation is required)
+      // No session while email confirmation is still required. Admins are
+      // emailed from /auth/callback after the confirmation link succeeds.
       if (!authData.session) {
         setIsLoading(false);
         const emailQs = encodeURIComponent(formData.email);
         router.push(`/auth/verify?email=${emailQs}`);
         return;
+      }
+
+      try {
+        await notifyCurrentUserVerifiedSignup();
+      } catch (notifyError) {
+        console.warn("Admin signup notification error:", notifyError);
       }
 
       // Success - show message and redirect

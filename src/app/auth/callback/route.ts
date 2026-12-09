@@ -1,6 +1,9 @@
+// Updated: 2026-12-09 - Admin signup email is sent after a confirmed code exchange, once.
+
 import { createClient } from "@/app/utils/supabase/server";
 import { NextResponse } from "next/server";
 import { createUserProfile } from "@/app/actions/auth";
+import { notifyAdminsOfVerifiedSignup } from "@/lib/notify-verified-signup";
 
 export async function GET(request: Request) {
   const isDev = process.env.NODE_ENV === "development";
@@ -73,7 +76,6 @@ export async function GET(request: Request) {
           .maybeSingle();
         logTiming("after user_profiles lookup");
 
-        // If no profile exists, create it (this will trigger the email notification)
         if (!existingProfile) {
           await createUserProfile({
             id: data.user.id,
@@ -82,7 +84,20 @@ export async function GET(request: Request) {
           }).catch((err) => {
             console.error("Error creating profile in callback:", err);
           });
-          logTiming("after createUserProfile (includes admin email if configured)");
+          logTiming("after createUserProfile");
+        }
+
+        // Confirmation links land here. Later password logins do not.
+        // The helper no-ops unless this is the first confirmed send for the user.
+        if (data.user.email_confirmed_at) {
+          const notifyResult = await notifyAdminsOfVerifiedSignup(data.user.id);
+          if (!notifyResult.success) {
+            console.error(
+              "Failed to send admin signup notification:",
+              notifyResult.error
+            );
+          }
+          logTiming("after verified signup admin notification");
         }
       }
 

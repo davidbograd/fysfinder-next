@@ -4,6 +4,7 @@ import { SignUpForm } from "../SignUpForm";
 
 const mockSignUp = jest.fn();
 const mockCreateUserProfile = jest.fn();
+const mockNotifyCurrentUser = jest.fn();
 const mockToast = jest.fn();
 
 jest.mock("@/app/utils/supabase/client", () => ({
@@ -16,6 +17,8 @@ jest.mock("@/app/utils/supabase/client", () => ({
 
 jest.mock("@/app/actions/auth", () => ({
   createUserProfile: (...args: unknown[]) => mockCreateUserProfile(...args),
+  notifyCurrentUserVerifiedSignup: (...args: unknown[]) =>
+    mockNotifyCurrentUser(...args),
 }));
 
 jest.mock("@/hooks/use-toast", () => ({
@@ -26,6 +29,8 @@ describe("SignUpForm", () => {
   beforeEach(() => {
     mockSignUp.mockReset();
     mockCreateUserProfile.mockReset();
+    mockNotifyCurrentUser.mockReset();
+    mockNotifyCurrentUser.mockResolvedValue({ success: true });
     mockToast.mockReset();
   });
 
@@ -68,5 +73,34 @@ describe("SignUpForm", () => {
     expect(global.__TEST_ROUTER_MOCKS__.push).toHaveBeenCalledWith(
       "/auth/verify?email=test%40example.com"
     );
+    expect(mockNotifyCurrentUser).not.toHaveBeenCalled();
+  });
+
+  it("notifies admins only when signup is already email-confirmed", async () => {
+    const user = userEvent.setup();
+
+    mockSignUp.mockResolvedValue({
+      data: {
+        user: {
+          id: "user-123",
+          email_confirmed_at: "2026-12-09T12:00:00.000Z",
+        },
+        session: { access_token: "session" },
+      },
+      error: null,
+    });
+    mockCreateUserProfile.mockResolvedValue({ success: true });
+
+    render(<SignUpForm />);
+
+    await user.type(screen.getByLabelText("Fulde navn"), "Test Person");
+    await user.type(screen.getByLabelText("Email"), "test@example.com");
+    await user.type(screen.getByLabelText("Adgangskode"), "password123");
+    await user.click(screen.getByRole("button", { name: "Opret konto" }));
+
+    await waitFor(() => {
+      expect(mockNotifyCurrentUser).toHaveBeenCalledTimes(1);
+    });
+    expect(global.__TEST_ROUTER_MOCKS__.push).not.toHaveBeenCalled();
   });
 });

@@ -1,9 +1,17 @@
+// Updated: 2026-12-09 - Profile creation no longer emails admins. That send waits for verification.
+
 "use server";
 
 import { createClient as createServiceClient } from "@supabase/supabase-js";
 import { createClient } from "@/app/utils/supabase/server";
-import { sendNewUserSignupNotificationToAdmins } from "@/lib/email";
+import { notifyAdminsOfVerifiedSignup } from "@/lib/notify-verified-signup";
 import { validateEmail } from "@/lib/auth-errors";
+
+const createServiceRoleClient = () =>
+  createServiceClient(
+    process.env.NEXT_PUBLIC_SUPABASE_URL!,
+    process.env.SUPABASE_SERVICE_ROLE_KEY!
+  );
 
 export const createUserProfile = async (data: {
   id: string;
@@ -13,10 +21,7 @@ export const createUserProfile = async (data: {
   try {
     // Use service role key to bypass RLS for initial profile creation
     // This is safe because we only call this right after signup with the user's own ID
-    const supabase = createServiceClient(
-      process.env.NEXT_PUBLIC_SUPABASE_URL!,
-      process.env.SUPABASE_SERVICE_ROLE_KEY!
-    );
+    const supabase = createServiceRoleClient();
 
     const { error } = await supabase.from("user_profiles").insert({
       id: data.id,
@@ -29,24 +34,26 @@ export const createUserProfile = async (data: {
       return { error: error.message };
     }
 
-    // Await email send to avoid serverless dropping fire-and-forget promises.
-    const emailResult = await sendNewUserSignupNotificationToAdmins({
-      full_name: data.full_name,
-      email: data.email,
-    });
-
-    if (!emailResult.success) {
-      console.error(
-        "Failed to send admin signup notification:",
-        emailResult.error
-      );
-    }
-
     return { success: true };
   } catch (err) {
     console.error("Unexpected error in createUserProfile:", err);
     return { error: "Failed to create profile" };
   }
+};
+
+/**
+ * Notify admins when the signed-in user is already email-confirmed.
+ * Used when signup does not require a confirmation link. Unconfirmed sessions no-op.
+ */
+export const notifyCurrentUserVerifiedSignup = async () => {
+  const supabase = await createClient();
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+
+  if (!user?.email_confirmed_at) return { success: true };
+
+  return notifyAdminsOfVerifiedSignup(user.id);
 };
 
 /**
@@ -100,4 +107,3 @@ export const resendVerificationEmail = async () => {
 
   return { success: true };
 };
-
