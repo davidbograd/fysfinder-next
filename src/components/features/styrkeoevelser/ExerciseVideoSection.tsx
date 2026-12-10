@@ -42,7 +42,8 @@ const selfHostedMimeType = (videoUrl: string): string | undefined => {
  *
  * Self-hosted clips are 1280×720. The frame is reserved at that 16:9 ratio
  * before metadata arrives, so the how-to section does not jump when the
- * file loads.
+ * file loads. Sound is on: the visitor starts playback, so the clip does
+ * not need to begin muted.
  */
 export const ExerciseVideoSection = ({
   videoUrl,
@@ -68,7 +69,6 @@ export const ExerciseVideoSection = ({
             height={720}
             controls
             loop
-            muted
             playsInline
             preload="metadata"
             poster={posterUrl}
