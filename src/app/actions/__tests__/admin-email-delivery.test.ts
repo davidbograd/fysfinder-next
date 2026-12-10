@@ -57,7 +57,7 @@ jest.mock("@/lib/email", () => ({
 }));
 
 import { submitClinicClaim } from "../claim-clinic";
-import { createUserProfile } from "../auth";
+import { createUserProfile, notifyCurrentUserVerifiedSignup } from "../auth";
 
 async function flushMicrotasks(iterations = 10) {
   for (let i = 0; i < iterations; i++) {
@@ -113,32 +113,39 @@ describe("admin notification delivery", () => {
     await expect(resultPromise).resolves.toEqual({ success: true });
   });
 
-  it("waits for signup notification send before returning success", async () => {
+  it("does not email admins when the profile is created at signup", async () => {
     mockServiceInsert.mockResolvedValue({ error: null });
 
-    let resolveEmail: ((value: { success: boolean }) => void) | undefined;
-    mockSendSignupNotification.mockReturnValue(
-      new Promise((resolve) => {
-        resolveEmail = resolve;
+    await expect(
+      createUserProfile({
+        id: "user-2",
+        email: "new-user@example.com",
+        full_name: "New User",
       })
-    );
+    ).resolves.toEqual({ success: true });
 
-    const resultPromise = createUserProfile({
+    expect(mockSendSignupNotification).not.toHaveBeenCalled();
+    expect(mockServiceInsert).toHaveBeenCalledWith("user_profiles", {
       id: "user-2",
       email: "new-user@example.com",
       full_name: "New User",
     });
+  });
 
-    let settled = false;
-    resultPromise.then(() => {
-      settled = true;
+  it("does not email admins for a session that is still unconfirmed", async () => {
+    mockGetUser.mockResolvedValue({
+      data: {
+        user: {
+          id: "user-2",
+          email: "new-user@example.com",
+          email_confirmed_at: null,
+        },
+      },
     });
-    await flushMicrotasks();
 
-    expect(settled).toBe(false);
-    expect(mockSendSignupNotification).toHaveBeenCalledTimes(1);
-
-    resolveEmail?.({ success: true });
-    await expect(resultPromise).resolves.toEqual({ success: true });
+    await expect(notifyCurrentUserVerifiedSignup()).resolves.toEqual({
+      success: true,
+    });
+    expect(mockSendSignupNotification).not.toHaveBeenCalled();
   });
 });

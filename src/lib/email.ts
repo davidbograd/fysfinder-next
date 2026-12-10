@@ -1,5 +1,6 @@
 /**
  * Email utility functions using Resend
+ * Updated: 2026-12-09 - Signup admin notification is documented as post-verification. The message itself is unchanged.
  */
 
 import { Resend } from "resend";
@@ -409,7 +410,8 @@ export async function sendToolDownloadNotificationToAdmins(
 }
 
 /**
- * Send email notification to admins when a new user signs up
+ * Send the admin notification for a new user.
+ * Callers send this after the user verifies their email, not at signup.
  */
 export async function sendNewUserSignupNotificationToAdmins(
   data: NewUserSignupData
